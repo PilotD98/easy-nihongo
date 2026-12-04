@@ -5,6 +5,7 @@ import { supports, targetVoices, waitForVoices, osName, isIOS } from '../../core
 import { settings } from '../../core/store/settings.js';
 import { toast } from '../../core/ui/toast.js';
 import { speakingMenu, MODES, LEVEL_LABEL } from '../content/speaking.js';
+import { pronCard } from '../../core/views/pron-card.js';
 import { recognitionSupported } from '../../core/ui/recognizer.js';
 import { recordingSupported } from '../../core/ui/recorder.js';
 
@@ -29,6 +30,8 @@ export async function render(el, ctx) {
 
     !voices.length ? h('div', { class: 'notice notice-warn' }, icon('info'), h('p', null, 'No Japanese voice is installed, so examples cannot be played. See the setup steps below.')) : null,
     !sr ? h('div', { class: 'notice' }, icon('info'), h('p', null, 'This browser has no speech recognition, so practice uses record-and-compare: record yourself, play it back next to the native audio, and rate it yourself.')) : null,
+
+    pronCard(),
 
     Object.entries(MODES).map(([mode, meta]) => {
       const sets = menu[mode] || [];

@@ -5,7 +5,10 @@ import { h, append, icon, jp } from '../ui/dom.js';
 import { loadSpeaking, stepsFor, MODES } from '../content/speaking.js';
 import { speak, canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
 import { createRecognizer, recognitionSupported } from '../../core/ui/recognizer.js';
-import { startRecording, recordingSupported, micErrorMessage } from '../../core/ui/recorder.js';
+import { captureSupport } from '../../core/speech/capture.js';
+import { pronCoach } from '../../core/views/pron-coach.js';
+import { recordAttempt } from '../../core/store/pron.js';
+import { targetFor, soundsOf } from '../lang/pron.js';
 import { compare, bestOf, toMora } from '../engine/mora.js';
 import { readingDict, toKanaReading } from '../engine/speech-text.js';
 import { pitchDiagram, pitchName } from '../ui/pitch.js';
@@ -39,12 +42,12 @@ export async function render(el, ctx) {
   const levelFor = (text) => Math.max(1, wordLevel(tokenize(text.replace(/\[[^\]]+\]/g, ''), glyphMap).filter((u) => /[ぁ-ヿ]/.test(u)), records));
 
   const sr = recognitionSupported();
-  const recOk = recordingSupported();
+  const recOk = captureSupport().mic;
   const scores = [];
   // Kanji spellings of every line in this set, so the recogniser's kanji can be read back as kana.
   const dict = readingDict(steps.flatMap((s) => [{ kanji: s.alt, kana: s.jp }, s.q ? { kanji: s.qAlt, kana: s.q } : null]).filter(Boolean));
   let idx = set.tips?.length ? -1 : 0;
-  let recognizer = null, recording = null;
+  let recognizer = null, coach = null;
 
   const bar = h('div', { class: 'bar' }, h('span', { style: { width: '0%' } }));
   const counter = h('span', { class: 'small muted' });
@@ -58,10 +61,10 @@ export async function render(el, ctx) {
     stage
   ]);
 
-  function cleanup() { stopSpeaking(); recognizer?.abort(); recording?.stop?.(); logTime(); }
+  function cleanup() { stopSpeaking(); recognizer?.abort(); coach?.stop(); coach = null; logTime(); }
 
   const show = () => {
-    stopSpeaking(); recognizer?.abort(); recognizer = null;
+    stopSpeaking(); recognizer?.abort(); recognizer = null; coach?.stop(); coach = null;
     if (idx >= steps.length) { summary(); return; }
     if (idx < 0) { counter.textContent = 'Before you start'; stage.replaceChildren(tipsCard()); window.scrollTo(0, 0); return; }
     const step = steps[idx];
@@ -122,37 +125,18 @@ export async function render(el, ctx) {
       if (isShadow) speak(target, { ...voiceOpts(step), rate: 0.7, interrupt: true });
     });
 
-    // Record-and-compare (always available as the self-check path)
-    const recBtn = h('button', { class: 'btn btn-lg', type: 'button', disabled: !recOk }, icon('install'), 'Record');
-    const playback = h('div', { class: 'speak-playback' });
-    recBtn.addEventListener('click', async () => {
-      if (recording) {
-        const r = await recording.stop(); recording = null;
-        recBtn.lastChild.textContent = 'Record'; recBtn.classList.remove('is-listening');
-        const audio = h('audio', { controls: true, src: r.url, style: { width: '100%' } });
-        playback.replaceChildren(
-          h('div', { class: 'small muted' }, `Your recording (${(r.duration / 1000).toFixed(1)} s). Play it, then the native voice, and compare the rhythm.`),
-          audio,
-          h('div', { class: 'btn-row' }, h('button', { class: 'btn', type: 'button', onClick: () => { audio.play(); } }, 'Play mine'), h('button', { class: 'btn', type: 'button', onClick: () => speak(target, voiceOpts(step)) }, icon('listen'), 'Play native'),
-            !sr ? selfRate() : null));
-        return;
-      }
-      try {
-        recording = await startRecording();
-        recBtn.lastChild.textContent = 'Stop'; recBtn.classList.add('is-listening');
-        status.textContent = 'Recording… tap Stop when done.';
-      } catch (err) { status.textContent = micErrorMessage(err); }
+    /* Record and check: the shared pronunciation coach records the line, plays it back next to
+       the model voice, checks the beats and (for words with accent data) the pitch accent, and
+       when nothing could be measured falls back to self-rating (the old record-and-compare path). */
+    coach = pronCoach(targetFor(step, { dict }), {
+      onScore: (r) => { scores.push({ id: step.id, score: r.score, self: r.self }); foot.replaceChildren(nextBtn()); }
     });
-
-    function selfRate() {
-      return h('div', { class: 'row' }, h('span', { class: 'small muted' }, 'How close was it?'),
-        [['Way off', 40], ['Close', 75], ['Spot on', 100]].map(([l, v]) => h('button', { class: 'btn', type: 'button', onClick: () => { scores.push({ id: step.id, score: v, self: true }); foot.replaceChildren(nextBtn()); } }, l)));
-    }
 
     function showResult(res, transcript) {
       live.textContent = '';
       status.textContent = '';
       scores.push({ id: step.id, score: res.score });
+      recordAttempt({ itemId: step.id, score: res.score, sounds: soundsOf(res.ops) });
       const chips = h('div', { class: 'mora-row', lang: 'ja', 'aria-label': 'Beat by beat result' });
       for (const o of res.ops) {
         if (o.type === 'match') chips.append(h('span', { class: 'mora is-ok' }, o.t));
@@ -193,12 +177,13 @@ export async function render(el, ctx) {
       const other = steps.find((s) => s.id === step.pair);
       if (other) card.append(h('p', { class: 'small muted' }, 'Compare with ', jp(other.jp), ` (${other.en}).`));
     }
-    card.append(
+    append(card, [
       h('hr'),
-      h('div', { class: 'btn-row' }, sr ? listenBtn : null, recBtn),
-      status, live, resultBox, playback,
+      sr ? h('div', { class: 'btn-row' }, listenBtn) : null,
+      status, live, resultBox,
+      recOk ? h('div', { class: 'pron-block' }, h('div', { class: 'small muted' }, 'Record and check your pronunciation'), coach.el) : null,
       foot
-    );
+    ]);
     if (!sr && !recOk) foot.replaceChildren(h('p', { class: 'small muted' }, 'Neither speech recognition nor recording is available here, so just say it aloud and continue.'), nextBtn());
     else if (!sr) foot.replaceChildren(nextBtn('Skip'));
     else foot.replaceChildren(h('button', { class: 'btn btn-block', type: 'button', onClick: () => { idx += 1; show(); } }, 'Skip'));

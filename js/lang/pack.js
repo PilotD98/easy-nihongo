@@ -8,6 +8,7 @@
 import { definePack } from '../../core/pack.js';
 import { afterAnswer } from '../engine/scaffold.js';
 import { ttsText } from '../engine/speech-text.js';
+import * as pron from './pron.js';
 import en from './en.js';
 
 export const pack = definePack({
@@ -108,5 +109,8 @@ export const pack = definePack({
   search: {
     available: async () => (await (await import('../content/loader.js')).availableLevels()).length > 0,
     run: async (query) => (await (await import('../content/loader.js')).searchContent(query)).map((r) => ({ ...r, text: r.jp }))
-  }
+  },
+
+  /* Pronunciation feedback: mora from the recogniser, pitch accent from the recording. */
+  pron
 });
