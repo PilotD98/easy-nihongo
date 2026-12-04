@@ -16,7 +16,8 @@ const routes = {
   placement: () => import('./views/placement.js'),
   mock: () => import('./views/mock.js'),
   exam: () => import('./views/exam.js'),
-  guides: () => import('./views/guides.js')
+  guides: () => import('./views/guides.js'),
+  friends: () => import('./views/friends.js')
 };
 
 let cleanup = null;

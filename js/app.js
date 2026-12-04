@@ -22,6 +22,13 @@ async function boot() {
   document.addEventListener('keydown', onGlobalKey);
 
   registerServiceWorker();
+
+  // Friend streaks: catch up any study days recorded while offline.
+  import('./store/friends.js').then((m) => {
+    if (!m.friendsAvailable()) return;
+    document.querySelectorAll('[data-friends-nav]').forEach((a) => { a.hidden = false; });
+    return m.syncDays();
+  }).catch(() => {});
 }
 
 function onGlobalKey(e) {

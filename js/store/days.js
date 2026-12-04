@@ -20,6 +20,11 @@ export const days = {
     row.seconds += seconds; row.reviews += reviews; row.newItems += newItems;
     row.answered += answered; row.correct += correct;
     await db.put('days', row);
+    if (seconds > 0 || reviews > 0 || newItems > 0) {
+      // Friend streaks (if turned on) learn about today's study. Lazy import keeps
+      // the network code out of the way for learners who never use it.
+      import('./friends.js').then((m) => m.noteActivity()).catch(() => {});
+    }
     return row;
   },
 
