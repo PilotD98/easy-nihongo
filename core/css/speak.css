@@ -36,3 +36,32 @@
 .pitch-particle { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
 .pitch-label { font-size: 9px; fill: var(--text-2); font-family: var(--font-cjk); }
 .mora.is-tone { background: var(--warn-soft); color: var(--warn); }
+
+/* Pronunciation coach (core/views/pron-coach.js) */
+.pron-coach { display: grid; gap: var(--s-2); }
+.pron-meter { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.pron-meter > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 80ms linear; }
+.pron-result { display: grid; gap: var(--s-2); }
+.pron-result:empty { display: none; }
+.pron-listen { display: grid; gap: var(--s-2); }
+.pron-audio { width: 100%; }
+.pron-unclear p { margin: 0; }
+.pron-contour-wrap { overflow-x: auto; padding: var(--s-2) 0; }
+.pron-contour { max-width: none; height: auto; display: block; }
+.pron-grid { stroke: var(--border); stroke-width: 1; }
+.pron-target { fill: none; stroke: var(--text-3); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 9; opacity: .9; }
+.pron-heard { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pron-heard.is-bad { stroke: var(--err); }
+.pron-heard.is-ok { stroke: var(--ok); }
+.pron-dot { fill: var(--accent); }
+.pron-label { font-size: 13px; fill: var(--text); font-family: var(--font-cjk); }
+.pron-sub { font-size: 10px; fill: var(--text-2); font-family: var(--font-ui); }
+.pron-sub.is-bad { fill: var(--err); } .pron-sub.is-ok { fill: var(--ok); }
+.pron-mark.is-ok { fill: var(--ok); } .pron-mark.is-bad { fill: var(--err); }
+.pron-legend { display: flex; gap: var(--s-4); }
+.pron-key::before { content: ""; display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle; border-top: 3px solid var(--accent); }
+.pron-key-target::before { border-top: 4px dotted var(--text-3); }
+.pron-weak { list-style: none; padding: 0; margin: 0 0 var(--s-3); }
+.pron-weak-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); min-height: var(--tap); padding: var(--s-2) 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; }
+.pron-weak li:last-child .pron-weak-row { border-bottom: 0; }
+.pron-cap-summary { cursor: pointer; font-weight: 600; min-height: var(--tap); display: flex; align-items: center; }

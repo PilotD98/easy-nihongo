@@ -2,7 +2,7 @@
    Core's own shell files and the hash of the core tree, for the service
    worker (see core/sw-core.js). */
 self.CORE_VERSION = "1.0.0";
-self.CORE_HASH = "4b3c5364e7e9fe464cae2f26733d1661a8d93b9a0eb4506129a6833feaa2100d";
+self.CORE_HASH = "9e6e1592d25ccc1e3dbe6edf55225754ca8320042f01768fdf820be1a60905cb";
 self.CORE_SHELL = [
   "./core/boot.js",
   "./core/css/base.css",
@@ -16,16 +16,23 @@ self.CORE_SHELL = [
   "./core/i18n.js",
   "./core/pack.js",
   "./core/router.js",
+  "./core/speech/capture-worklet.js",
+  "./core/speech/capture.js",
+  "./core/speech/contour.js",
+  "./core/speech/f0.js",
+  "./core/speech/synth.js",
   "./core/store/backup.js",
   "./core/store/days.js",
   "./core/store/db.js",
   "./core/store/friends.js",
   "./core/store/profiles.js",
   "./core/store/progress.js",
+  "./core/store/pron.js",
   "./core/store/settings.js",
   "./core/strings/en.js",
   "./core/strings/ja.js",
   "./core/ui/audio.js",
+  "./core/ui/contour-view.js",
   "./core/ui/dialog.js",
   "./core/ui/dom.js",
   "./core/ui/recognizer.js",
@@ -36,5 +43,8 @@ self.CORE_SHELL = [
   "./core/util/platform.js",
   "./core/views/friends-home.js",
   "./core/views/friends.js",
-  "./core/views/notfound.js"
+  "./core/views/notfound.js",
+  "./core/views/pron-card.js",
+  "./core/views/pron-coach.js",
+  "./core/views/pron-drill.js"
 ];

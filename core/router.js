@@ -1,13 +1,14 @@
 /* Hash router. Routes look like #/learn/hiragana?group=ka.
    Each view module exports { title, render(container, ctx) } and may return a
    cleanup function. `title` is an i18n key or plain text. The route table
-   comes from the language pack; core adds the views it owns (friends).
+   comes from the language pack; core adds the views it owns (friends, pron).
    Views are lazy-loaded (and precached by the service worker). */
 import { t, has } from './i18n.js';
 import { pack } from './pack.js';
 
 const CORE_ROUTES = {
-  friends: () => import('./views/friends.js')
+  friends: () => import('./views/friends.js'),
+  pron: () => import('./views/pron-drill.js')
 };
 const notFound = () => import('./views/notfound.js');
 

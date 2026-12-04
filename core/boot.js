@@ -78,8 +78,17 @@ function registerServiceWorker() {
         if (!nw) return;
         nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(nw); });
       });
+      // Reload when an updated worker takes over. The very first worker also "takes over"
+      // (clients.claim) about a second after the first visit; reloading then would throw
+      // away whatever the learner had just tapped, so that first hand-over is ignored.
+      let controlled = !!navigator.serviceWorker.controller;
       let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (refreshing) return; refreshing = true; location.reload(); });
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!controlled) { controlled = true; return; }
+        if (refreshing) return;
+        refreshing = true;
+        location.reload();
+      });
     } catch (err) {
       console.warn('Service worker registration failed', err);
     }

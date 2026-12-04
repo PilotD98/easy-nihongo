@@ -91,7 +91,8 @@ function runLocal(store, mode, fn) {
     clear: () => { lsKeysFor(store).forEach((k) => localStorage.removeItem(k)); return { result: undefined }; },
     count: () => ({ result: lsKeysFor(store).length })
   };
-  return Promise.resolve(fn(fake).result);
+  const req = fn(fake);                 // putMany returns null (several puts, no single request)
+  return Promise.resolve(req && typeof req === 'object' && 'result' in req ? req.result : req);
 }
 
 /* ---------- Public API ---------- */

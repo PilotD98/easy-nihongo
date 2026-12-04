@@ -29,6 +29,14 @@ jobs:
       - name: Validate curriculum content
         run: node scripts/validate-content.mjs
 
+      # core/ is shared with the sibling app. This verifies its hash manifest and that sw.js
+      # precaches every shell file; it reads only this repository.
+      - name: Check the shared engine (core)
+        run: node scripts/check-core.mjs
+
+      - name: Run tests
+        run: node scripts/test.mjs
+
       - name: Check for secrets in the repository
         run: |
           # Fails if anything that looks like an API key or token is committed.
@@ -39,7 +47,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          rsync -a --exclude .git --exclude .github --exclude _site --exclude node_modules --exclude scripts ./ _site/
+          rsync -a --exclude .git --exclude .github --exclude _site --exclude node_modules --exclude scripts --exclude test ./ _site/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

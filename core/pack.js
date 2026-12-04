@@ -48,7 +48,9 @@
        sample: 'こんにちは'
      },
      routes: { home: () => import('...'), ... },
-     search: { available() -> Promise<boolean>, run(query) -> Promise<[{ id, text, reading, meaning, type, level }]> }
+     search: { available() -> Promise<boolean>, run(query) -> Promise<[{ id, text, reading, meaning, type, level }]> },
+     pron: { targetFor, scoreTranscript, scoreProsody, soundLabel, pool, renderTarget? }
+                                               // optional pronunciation adapter, see core/views/pron-coach.js
    } */
 
 const REQUIRED = {
@@ -65,6 +67,9 @@ const REQUIRED = {
   'search.available': 'function', 'search.run': 'function'
 };
 
+/** Optional pronunciation adapter: if present, these members are required. */
+const PRON_REQUIRED = ['targetFor', 'scoreTranscript', 'scoreProsody', 'soundLabel', 'pool'];
+
 let current = null;
 
 function dig(obj, path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
@@ -79,6 +84,7 @@ export function validatePack(p) {
     else if (typeof v !== type) errors.push(`${path} must be a ${type}`);
   }
   if (p.i18n?.tables && !p.i18n.tables.en) errors.push('i18n.tables.en is required (English is the fallback)');
+  if (p.pron) for (const k of PRON_REQUIRED) if (typeof p.pron[k] !== 'function') errors.push(`pron.${k} must be a function`);
   return errors;
 }
 
