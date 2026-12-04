@@ -3,9 +3,9 @@
    practice, readiness estimate, mock exam history, study history and items
    learned over time. Every number comes from the device. */
 import { h, append, icon, formatMinutes } from '../ui/dom.js';
-import { progress, STAGES, STAGE_LABELS } from '../store/progress.js';
-import { days } from '../store/days.js';
-import { db } from '../store/db.js';
+import { progress, STAGES, STAGE_LABELS } from '../../core/store/progress.js';
+import { days } from '../../core/store/days.js';
+import { db } from '../../core/store/db.js';
 import { getManifest } from '../content/loader.js';
 import { loadAllKana } from '../content/kana.js';
 import { parseId } from '../content/ids.js';

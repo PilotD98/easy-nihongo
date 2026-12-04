@@ -1,0 +1,67 @@
+/* ------------------------------------------------------------------
+   Speaking practice: session cards, live transcript, mora feedback,
+   recordings, and pitch-accent diagrams.
+   ------------------------------------------------------------------ */
+.speak-stage { margin-top: var(--s-4); }
+.speak-who { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); margin-bottom: var(--s-2); }
+.speak-phrase { margin-bottom: var(--s-3); }
+.speak-jp, .speak-zh { font-size: 1.7rem; line-height: 1.8; }
+.speak-q .jp, .speak-q .zh { font-size: 1.4rem; }
+.speak-model summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; font-weight: 500; }
+.speak-live { min-height: 1.8em; font-size: 1.3rem; color: var(--text-2); margin: var(--s-2) 0; }
+.btn.is-listening { background: var(--err-soft); border-color: var(--err); color: var(--err); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--err) 40%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
+:root[data-motion="reduce"] .btn.is-listening { animation: none; }
+@media (prefers-reduced-motion: reduce) { :root[data-motion="system"] .btn.is-listening { animation: none; } }
+.speak-result { margin-top: var(--s-3); }
+.speak-score { font-size: 1.6rem; }
+.speak-score.is-good { color: var(--ok); }
+.mora-row { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s-3) 0; }
+.mora { display: inline-flex; flex-direction: column; align-items: center; min-width: 40px; padding: 4px 8px; border-radius: 8px; font-size: 1.4rem; line-height: 1.2; background: var(--surface-2); font-family: var(--font-cjk); }
+.mora small { font-size: .7rem; line-height: 1; margin-top: 2px; }
+.mora.is-ok { background: var(--ok-soft); color: var(--ok); }
+.mora.is-bad { background: var(--err-soft); color: var(--err); }
+.mora.is-missing { text-decoration: line-through; }
+.mora.is-extra { background: transparent; border: 1px dashed var(--border); color: var(--text-3); font-size: 1.1rem; }
+.mora.is-wild { background: var(--accent-soft); color: var(--accent); }
+.speak-tips { margin: var(--s-2) 0; padding-left: 1.2em; }
+.speak-tips li { margin-bottom: 4px; }
+.speak-playback { margin-top: var(--s-3); }
+.speak-playback audio { margin: var(--s-2) 0; }
+
+/* Pitch accent diagram */
+.pitch { max-width: 100%; height: auto; }
+.pitch-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.pitch-dot { fill: var(--accent); }
+.pitch-particle { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.pitch-label { font-size: 9px; fill: var(--text-2); font-family: var(--font-cjk); }
+.mora.is-tone { background: var(--warn-soft); color: var(--warn); }
+
+/* Pronunciation coach (core/views/pron-coach.js) */
+.pron-coach { display: grid; gap: var(--s-2); }
+.pron-meter { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.pron-meter > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 80ms linear; }
+.pron-result { display: grid; gap: var(--s-2); }
+.pron-result:empty { display: none; }
+.pron-listen { display: grid; gap: var(--s-2); }
+.pron-audio { width: 100%; }
+.pron-unclear p { margin: 0; }
+.pron-contour-wrap { overflow-x: auto; padding: var(--s-2) 0; }
+.pron-contour { max-width: none; height: auto; display: block; }
+.pron-grid { stroke: var(--border); stroke-width: 1; }
+.pron-target { fill: none; stroke: var(--text-3); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 9; opacity: .9; }
+.pron-heard { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pron-heard.is-bad { stroke: var(--err); }
+.pron-heard.is-ok { stroke: var(--ok); }
+.pron-dot { fill: var(--accent); }
+.pron-label { font-size: 13px; fill: var(--text); font-family: var(--font-cjk); }
+.pron-sub { font-size: 10px; fill: var(--text-2); font-family: var(--font-ui); }
+.pron-sub.is-bad { fill: var(--err); } .pron-sub.is-ok { fill: var(--ok); }
+.pron-mark.is-ok { fill: var(--ok); } .pron-mark.is-bad { fill: var(--err); }
+.pron-legend { display: flex; gap: var(--s-4); }
+.pron-key::before { content: ""; display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle; border-top: 3px solid var(--accent); }
+.pron-key-target::before { border-top: 4px dotted var(--text-3); }
+.pron-weak { list-style: none; padding: 0; margin: 0 0 var(--s-3); }
+.pron-weak-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); min-height: var(--tap); padding: var(--s-2) 0; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; }
+.pron-weak li:last-child .pron-weak-row { border-bottom: 0; }
+.pron-cap-summary { cursor: pointer; font-weight: 600; min-height: var(--tap); display: flex; align-items: center; }

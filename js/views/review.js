@@ -3,17 +3,17 @@
    session runs focused practice on those items instead.
    Keyboard: 1–4 pick an option / grade, Enter continues, Space reveals (drawing). */
 import { h, append, icon, jp } from '../ui/dom.js';
-import { progress, STAGES, STAGE_LABELS } from '../store/progress.js';
-import { dueQueue, answer } from '../engine/scheduler.js';
-import { previewIntervals, Rating } from '../engine/fsrs.js';
+import { progress, STAGES, STAGE_LABELS } from '../../core/store/progress.js';
+import { dueQueue, answer } from '../../core/engine/scheduler.js';
+import { previewIntervals, Rating } from '../../core/engine/fsrs.js';
 import { loadAllKana, kanaLevelFor } from '../content/kana.js';
 import { loadJlpt } from '../content/n5.js';
 import { qKanjiMeaning, qKanjiReading, qKanjiFromMeaning, qVocabMeaning, qVocabReading, qVocabRecall, qVocabListen, qGrammar } from '../ui/quiz-n5.js';
 import { isKanji } from '../engine/furigana.js';
 import { parseId } from '../content/ids.js';
 import { qCharToRomaji, qRomajiToChar, qWordTyped, qListenWord, qCharTyped, qDraw, renderQuestion } from '../ui/quiz.js';
-import { canSpeak, initAudio, stopSpeaking } from '../ui/audio.js';
-import { days } from '../store/days.js';
+import { canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
+import { days } from '../../core/store/days.js';
 
 export const title = 'Review';
 const SESSION_WINDOW_MS = 20 * 60_000;

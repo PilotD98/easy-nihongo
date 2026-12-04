@@ -6,7 +6,7 @@
      itemId, prompt: {jp|romaji|audio}, options: [..], answer, accepted: [..],
      why: 'short explanation shown on mistakes' } */
 import { h, icon, jp } from './dom.js';
-import { speak, canSpeak } from './audio.js';
+import { speak, canSpeak } from '../../core/ui/audio.js';
 import { romajiToKana, toKatakana, judge } from '../engine/romaji.js';
 import { tracePad } from './tracepad.js';
 import { markupText } from './kanjitext.js';

@@ -7,6 +7,9 @@
   "scripts": {
     "serve": "node scripts/serve.mjs",
     "validate": "node scripts/validate-content.mjs",
+    "check-core": "node scripts/check-core.mjs",
+    "sync-core": "node scripts/sync-core.mjs",
+    "test": "node scripts/test.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
   "engines": { "node": ">=18" },

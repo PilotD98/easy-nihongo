@@ -5,9 +5,9 @@ import { loadJlpt } from '../content/n5.js';
 import { buildMockN5, scoreMock, SUB_LABELS, PASS } from '../ui/exam-n5.js';
 import { renderQuestion } from '../ui/quiz.js';
 import { markupText } from '../ui/kanjitext.js';
-import { initAudio, stopSpeaking, canSpeak } from '../ui/audio.js';
-import { db } from '../store/db.js';
-import { days } from '../store/days.js';
+import { initAudio, stopSpeaking, canSpeak } from '../../core/ui/audio.js';
+import { db } from '../../core/store/db.js';
+import { days } from '../../core/store/days.js';
 import { isUnlocked } from '../content/kana.js';
 
 export const title = 'Mock exam';

@@ -3,11 +3,11 @@
    kana groups / exams / N5 units as passed and seeds the review queue with
    those items as already familiar, so they are reviewed lightly rather than
    taught from scratch. */
-import { db } from '../store/db.js';
-import { progress, newRecord } from '../store/progress.js';
+import { db } from '../../core/store/db.js';
+import { progress, newRecord } from '../../core/store/progress.js';
 import { loadKana, markGroupPassed, markExamPassed, markOrientationDone } from '../content/kana.js';
 import { loadJlpt, markUnitPassed, unitItems } from '../content/n5.js';
-import { State } from './fsrs.js';
+import { State } from '../../core/engine/fsrs.js';
 import { isKanji } from './furigana.js';
 import { unlockLevel } from '../content/kana.js';
 

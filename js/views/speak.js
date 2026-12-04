@@ -1,12 +1,13 @@
 /* Speak: hub with capability check and the four practice modes.
    Routes: #/speak, #/speak/<setId> (session) */
 import { h, append, icon, jp } from '../ui/dom.js';
-import { supports, japaneseVoices, waitForVoices, osName, isIOS } from '../util/platform.js';
-import { settings } from '../store/settings.js';
-import { toast } from '../ui/toast.js';
+import { supports, targetVoices, waitForVoices, osName, isIOS } from '../../core/util/platform.js';
+import { settings } from '../../core/store/settings.js';
+import { toast } from '../../core/ui/toast.js';
 import { speakingMenu, MODES, LEVEL_LABEL } from '../content/speaking.js';
-import { recognitionSupported } from '../ui/recognizer.js';
-import { recordingSupported } from '../ui/recorder.js';
+import { pronCard } from '../../core/views/pron-card.js';
+import { recognitionSupported } from '../../core/ui/recognizer.js';
+import { recordingSupported } from '../../core/ui/recorder.js';
 
 export const title = 'Speak';
 
@@ -15,7 +16,7 @@ export async function render(el, ctx) {
 
   const sup = supports();
   await waitForVoices();
-  const voices = japaneseVoices();
+  const voices = targetVoices();
   const sr = recognitionSupported();
   const recOk = recordingSupported();
   const allGood = voices.length > 0 && sr && recOk;
@@ -29,6 +30,8 @@ export async function render(el, ctx) {
 
     !voices.length ? h('div', { class: 'notice notice-warn' }, icon('info'), h('p', null, 'No Japanese voice is installed, so examples cannot be played. See the setup steps below.')) : null,
     !sr ? h('div', { class: 'notice' }, icon('info'), h('p', null, 'This browser has no speech recognition, so practice uses record-and-compare: record yourself, play it back next to the native audio, and rate it yourself.')) : null,
+
+    pronCard(),
 
     Object.entries(MODES).map(([mode, meta]) => {
       const sets = menu[mode] || [];

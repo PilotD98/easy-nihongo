@@ -6,7 +6,7 @@
    Scoring follows the JLPT structure: A+B scaled to 0–120, C to 0–60; pass at 80/180
    with sectional minimums 38 and 19. Everything here is an estimate. */
 import { stripMarkup, isKanji } from '../engine/furigana.js';
-import { canSpeak } from './audio.js';
+import { canSpeak } from '../../core/ui/audio.js';
 
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (arr, n, exclude) => shuffle(arr.filter((x) => x !== exclude)).slice(0, n);

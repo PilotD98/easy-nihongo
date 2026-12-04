@@ -3,9 +3,9 @@ import { h, append, icon } from '../ui/dom.js';
 import { loadKana, markExamPassed, examPassed, passedGroups } from '../content/kana.js';
 import { stagePathFor } from '../content/kana.js';
 import { kanaQuiz, runQuiz } from '../ui/quiz.js';
-import { days } from '../store/days.js';
-import { initAudio } from '../ui/audio.js';
-import { toast } from '../ui/toast.js';
+import { days } from '../../core/store/days.js';
+import { initAudio } from '../../core/ui/audio.js';
+import { toast } from '../../core/ui/toast.js';
 
 export const title = 'Exam';
 

@@ -1,0 +1,38 @@
+/* Easy Nihongo theme: the CJK font stacks and accent colours that core/css
+   leaves to the app. Loaded right after core/css/tokens.css. */
+:root {
+  --font-cjk-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif;
+  --font-cjk-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --font-jp: var(--font-cjk);       /* names used by this app's own stylesheets */
+  --jp-scale: var(--cjk-scale);
+
+  --accent: #3b5bdb;
+  --accent-strong: #2f49b3;
+  --accent-soft: #e5eaff;
+  --on-accent: #ffffff;
+  --focus: #3b5bdb;
+}
+:root[data-theme="dark"] {
+  --accent: #8ea0ff;
+  --accent-strong: #a9b7ff;
+  --accent-soft: #2a3160;
+  --on-accent: #0f1230;
+  --focus: #a9b7ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --accent: #8ea0ff;
+    --accent-strong: #a9b7ff;
+    --accent-soft: #2a3160;
+    --on-accent: #0f1230;
+    --focus: #a9b7ff;
+  }
+}
+
+/* Japanese text marked only by its lang attribute (core styles the .jp class). */
+[lang="ja"] {
+  font-family: var(--font-cjk);
+  font-size: calc(1em * var(--cjk-scale));
+  line-height: 1.7;
+  font-feature-settings: "palt" 0;
+}

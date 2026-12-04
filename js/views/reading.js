@@ -4,12 +4,12 @@ import { h, append, icon, jp } from '../ui/dom.js';
 import { loadJlpt, recordsFor, tokenize, lookup } from '../content/n5.js';
 import { sentence, vocabWord, markupText } from '../ui/kanjitext.js';
 import { parseMarkup, stripMarkup, isKanji } from '../engine/furigana.js';
-import { speak, canSpeak, initAudio, stopSpeaking } from '../ui/audio.js';
-import { openSheet } from '../ui/dialog.js';
+import { speak, canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
+import { openSheet } from '../../core/ui/dialog.js';
 import { runQuiz } from '../ui/quiz.js';
-import { learnItems } from '../engine/scheduler.js';
-import { days } from '../store/days.js';
-import { toast } from '../ui/toast.js';
+import { learnItems } from '../../core/engine/scheduler.js';
+import { days } from '../../core/store/days.js';
+import { toast } from '../../core/ui/toast.js';
 
 export const title = 'Read';
 
