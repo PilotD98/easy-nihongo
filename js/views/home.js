@@ -10,6 +10,7 @@ import { canPromptInstall, promptInstall, isStandalone, isIOS, onInstallAvailabl
 import { toast } from '../ui/toast.js';
 import { progress } from '../store/progress.js';
 import { placementDone } from '../engine/placement.js';
+import { friendsHomeCard } from './friends-home.js';
 
 export const title = 'Today';
 
@@ -49,6 +50,8 @@ export async function render(el) {
           ? `Your recent accuracy is ${Math.round(plan.accuracy * 100)}%, so today's new-item goal is eased to ${plan.newAllowance}. Reviews come first.`
           : `Your daily goal is ${plan.newAllowance} new items plus everything due. Adjust it in Settings.`),
       plan.capped ? h('p', { class: 'small muted', style: { marginTop: '8px', marginBottom: 0 } }, `${plan.capped} more reviews wait for tomorrow (daily cap).`) : null),
+
+    friendsHomeCard(),
 
     itemCount === 0 && !placed && !settings.get('onboarded') ? h('section', { class: 'card card-accent', 'aria-labelledby': 'place-h' },
       h('h2', { id: 'place-h' }, 'Already know some Japanese?'),

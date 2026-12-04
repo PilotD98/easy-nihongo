@@ -63,6 +63,7 @@
       <symbol id="i-speak" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M8 21h8"/></symbol>
       <symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
       <symbol id="i-read" viewBox="0 0 24 24"><path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></symbol>
+      <symbol id="i-friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M15.8 14.2A5.5 5.5 0 0 1 21.5 19.5"/></symbol>
       <symbol id="i-progress" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-8"/><path d="M22 20H2"/></symbol>
       <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -101,6 +102,9 @@
         <button class="icon-btn" id="search-btn" type="button" aria-label="Quick lookup (press slash)" title="Quick lookup (/)">
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
         </button>
+        <a class="icon-btn nav-secondary" href="#/friends" data-route="friends" aria-label="Friends" title="Friends" data-friends-nav hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-friends"/></svg>
+        </a>
         <a class="icon-btn nav-secondary" href="#/progress" data-route="progress" aria-label="Progress" title="Progress">
           <svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg>
         </a>
@@ -116,6 +120,7 @@
       <a href="#/review" data-route="review"><svg class="icon" aria-hidden="true"><use href="#i-review"/></svg><span>Review</span></a>
       <a href="#/speak" data-route="speak"><svg class="icon" aria-hidden="true"><use href="#i-speak"/></svg><span>Speak</span></a>
       <a href="#/read" data-route="read"><svg class="icon" aria-hidden="true"><use href="#i-read"/></svg><span>Read</span></a>
+      <a href="#/friends" data-route="friends" class="nav-desktop-only" data-friends-nav hidden><svg class="icon" aria-hidden="true"><use href="#i-friends"/></svg><span>Friends</span></a>
       <a href="#/progress" data-route="progress" class="nav-desktop-only"><svg class="icon" aria-hidden="true"><use href="#i-progress"/></svg><span>Progress</span></a>
       <a href="#/settings" data-route="settings" class="nav-desktop-only"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
     </nav>
