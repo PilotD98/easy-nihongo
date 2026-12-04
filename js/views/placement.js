@@ -5,9 +5,9 @@ import { loadJlpt } from '../content/n5.js';
 import { qCharToRomaji, qRomajiToChar, runQuiz } from '../ui/quiz.js';
 import { qKanjiMeaning, qVocabMeaning, qGrammar } from '../ui/quiz-n5.js';
 import { applyPlacement, placementDone } from '../engine/placement.js';
-import { progress } from '../store/progress.js';
-import { initAudio } from '../ui/audio.js';
-import { toast } from '../ui/toast.js';
+import { progress } from '../../core/store/progress.js';
+import { initAudio } from '../../core/ui/audio.js';
+import { toast } from '../../core/ui/toast.js';
 
 export const title = 'Placement';
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

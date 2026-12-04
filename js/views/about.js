@@ -1,7 +1,7 @@
 /* About & credits. Every open-licensed source used by the app is listed here
    and in README.md, with its license. */
 import { h, jp } from '../ui/dom.js';
-import { APP_VERSION } from '../util/platform.js';
+import { appVersion } from '../../core/util/platform.js';
 
 export const title = 'About';
 
@@ -15,7 +15,7 @@ const SOURCES = [
 
 export async function render(el) {
   el.append(
-    h('header', { class: 'page-head' }, h('h1', null, 'About Easy Nihongo'), h('p', { class: 'lede' }, jp('かんたん日本語'), ' — “the path of words”. Version ', APP_VERSION, '.')),
+    h('header', { class: 'page-head' }, h('h1', null, 'About Easy Nihongo'), h('p', { class: 'lede' }, jp('かんたん日本語'), ' — “the path of words”. Version ', appVersion(), '.')),
     h('section', { class: 'card' },
       h('h2', null, 'What it is'),
       h('p', null, 'A serious, calm study tool for Japanese: from the first hiragana to advanced reading and speaking, with progress measured against JLPT N5 → N1. Spaced repetition decides what you review; script support (romaji, kana, furigana) fades per character as you master it.'),

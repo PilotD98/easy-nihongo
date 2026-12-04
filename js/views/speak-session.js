@@ -3,18 +3,18 @@
    and compare → next. Keyboard: Space = play, Enter = continue. */
 import { h, append, icon, jp } from '../ui/dom.js';
 import { loadSpeaking, stepsFor, MODES } from '../content/speaking.js';
-import { speak, canSpeak, initAudio, stopSpeaking } from '../ui/audio.js';
-import { createRecognizer, recognitionSupported } from '../ui/recognizer.js';
-import { startRecording, recordingSupported, micErrorMessage } from '../ui/recorder.js';
+import { speak, canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
+import { createRecognizer, recognitionSupported } from '../../core/ui/recognizer.js';
+import { startRecording, recordingSupported, micErrorMessage } from '../../core/ui/recorder.js';
 import { compare, bestOf, toMora } from '../engine/mora.js';
 import { readingDict, toKanaReading } from '../engine/speech-text.js';
 import { pitchDiagram, pitchName } from '../ui/pitch.js';
 import { kanaWord } from '../ui/kanatext.js';
 import { wordLevel } from '../engine/scaffold.js';
 import { loadAllKana, recordsByGlyph, tokenize } from '../content/kana.js';
-import { settings } from '../store/settings.js';
-import { days } from '../store/days.js';
-import { toast } from '../ui/toast.js';
+import { settings } from '../../core/store/settings.js';
+import { days } from '../../core/store/days.js';
+import { toast } from '../../core/ui/toast.js';
 
 export const title = 'Speak';
 

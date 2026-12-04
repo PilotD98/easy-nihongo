@@ -3,7 +3,7 @@
 import { h, append, icon, jp } from '../ui/dom.js';
 import { kanaStatus } from '../content/kana.js';
 import { stagePathFor } from '../content/kana.js';
-import { progress } from '../store/progress.js';
+import { progress } from '../../core/store/progress.js';
 
 export const title = 'Kana';
 

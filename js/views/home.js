@@ -1,16 +1,16 @@
 /* Home: today's plan, where to continue, and first-run setup. */
-import { activeProfile, listProfiles } from '../store/profiles.js';
+import { activeProfile, listProfiles } from '../../core/store/profiles.js';
 import { h, append, icon, formatMinutes } from '../ui/dom.js';
-import { days } from '../store/days.js';
-import { settings } from '../store/settings.js';
+import { days } from '../../core/store/days.js';
+import { settings } from '../../core/store/settings.js';
 import { getManifest } from '../content/loader.js';
-import { dailyPlan } from '../engine/scheduler.js';
+import { dailyPlan } from '../../core/engine/scheduler.js';
 import { nextStep } from '../content/kana.js';
-import { canPromptInstall, promptInstall, isStandalone, isIOS, onInstallAvailable } from '../util/platform.js';
-import { toast } from '../ui/toast.js';
-import { progress } from '../store/progress.js';
+import { canPromptInstall, promptInstall, isStandalone, isIOS, onInstallAvailable } from '../../core/util/platform.js';
+import { toast } from '../../core/ui/toast.js';
+import { progress } from '../../core/store/progress.js';
 import { placementDone } from '../engine/placement.js';
-import { friendsHomeCard } from './friends-home.js';
+import { friendsHomeCard } from '../../core/views/friends-home.js';
 
 export const title = 'Today';
 

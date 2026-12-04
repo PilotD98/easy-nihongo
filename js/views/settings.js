@@ -1,16 +1,16 @@
 /* Settings: appearance, script support, study plan, app, data, help.
    Every change saves immediately to the device. */
 import { h, icon, jp, formatBytes, formatDate } from '../ui/dom.js';
-import { settings, OPTIONS } from '../store/settings.js';
-import { speak, rankedVoices, initAudio } from '../ui/audio.js';
-import { db } from '../store/db.js';
-import { downloadExport, readBackupFile, validateImport, applyImport, clearAllData } from '../store/backup.js';
-import { toast } from '../ui/toast.js';
-import { openSheet, confirm } from '../ui/dialog.js';
-import { showShortcuts } from '../ui/shortcuts.js';
+import { settings, options } from '../../core/store/settings.js';
+import { speak, rankedVoices, initAudio } from '../../core/ui/audio.js';
+import { db } from '../../core/store/db.js';
+import { downloadExport, readBackupFile, validateImport, applyImport, clearAllData } from '../../core/store/backup.js';
+import { toast } from '../../core/ui/toast.js';
+import { openSheet, confirm } from '../../core/ui/dialog.js';
+import { showShortcuts } from '../../core/ui/shortcuts.js';
 import { offlineStatus, downloadAllContent } from '../content/loader.js';
-import { listProfiles, activeProfileId, createProfile, renameProfile, switchProfile, deleteProfile } from '../store/profiles.js';
-import { APP_VERSION, canPromptInstall, promptInstall, isStandalone, isIOS, onInstallAvailable, supports, osName } from '../util/platform.js';
+import { listProfiles, activeProfileId, createProfile, renameProfile, switchProfile, deleteProfile } from '../../core/store/profiles.js';
+import { appVersion, canPromptInstall, promptInstall, isStandalone, isIOS, onInstallAvailable, supports, osName } from '../../core/util/platform.js';
 
 export const title = 'Settings';
 
@@ -66,7 +66,7 @@ function segField(label, key, hint) {
   const name = `seg-${key}`;
   const current = String(settings.get(key));
   const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': label },
-    OPTIONS[key].map(([value, text]) => h('label', null,
+    options()[key].map(([value, text]) => h('label', null,
       h('input', { type: 'radio', name, value, checked: value === current ? true : null, onChange: () => settings.set(key, coerce(key, value)) }),
       h('span', null, text)
     ))
@@ -78,7 +78,7 @@ function selectField(label, key, hint) {
   const id = `sel-${key}`;
   const current = String(settings.get(key));
   const sel = h('select', { class: 'select', id, onChange: (e) => settings.set(key, coerce(key, e.target.value)) },
-    OPTIONS[key].map(([value, text]) => h('option', { value, selected: value === current ? true : null }, text)));
+    options()[key].map(([value, text]) => h('option', { value, selected: value === current ? true : null }, text)));
   return h('div', { class: 'field' }, h('label', { for: id }, label), sel, hint ? h('span', { class: 'hint' }, hint) : null);
 }
 
@@ -151,7 +151,7 @@ function appCard() {
     installRow,
     h('hr'),
     h('div', { class: 'small muted' },
-      h('div', null, `Version ${APP_VERSION}`),
+      h('div', null, `Version ${appVersion()}`),
       h('div', null, `Offline support: ${sup.serviceWorker ? 'available' : 'not available in this browser'}`)
     )
   );

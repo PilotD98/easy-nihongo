@@ -2,7 +2,7 @@
 import { h, append, icon, jp, ruby } from '../ui/dom.js';
 import { loadLevel } from '../content/loader.js';
 import { markOrientationDone, orientationDone } from '../content/kana.js';
-import { speak, canSpeak, initAudio } from '../ui/audio.js';
+import { speak, canSpeak, initAudio } from '../../core/ui/audio.js';
 
 export const title = 'Orientation';
 

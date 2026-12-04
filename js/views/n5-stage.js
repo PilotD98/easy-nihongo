@@ -1,7 +1,7 @@
 /* JLPT level stage: the list of units (kanji + vocabulary + grammar + reading), unlocked in order. */
 import { h, append, icon, jp } from '../ui/dom.js';
 import { jlptStatus } from '../content/n5.js';
-import { progress } from '../store/progress.js';
+import { progress } from '../../core/store/progress.js';
 
 export const title = 'JLPT N5';
 

@@ -6,8 +6,8 @@
      4  kanji only, tap reveals (kanji mastered)
    Levels move up after consistent correct answers and back down after misses.
    Settings can force romaji/furigana always or never. */
-import { settings } from '../store/settings.js';
-import { Rating } from './fsrs.js';
+import { settings } from '../../core/store/settings.js';
+import { Rating } from '../../core/engine/fsrs.js';
 
 export const PROMOTE_STREAK = 4;   // correct in a row to drop the ruby
 export const DEMOTE_LAPSES = 2;    // misses at level 2 before ruby returns

@@ -1,12 +1,12 @@
 /* Speak: hub with capability check and the four practice modes.
    Routes: #/speak, #/speak/<setId> (session) */
 import { h, append, icon, jp } from '../ui/dom.js';
-import { supports, japaneseVoices, waitForVoices, osName, isIOS } from '../util/platform.js';
-import { settings } from '../store/settings.js';
-import { toast } from '../ui/toast.js';
+import { supports, targetVoices, waitForVoices, osName, isIOS } from '../../core/util/platform.js';
+import { settings } from '../../core/store/settings.js';
+import { toast } from '../../core/ui/toast.js';
 import { speakingMenu, MODES, LEVEL_LABEL } from '../content/speaking.js';
-import { recognitionSupported } from '../ui/recognizer.js';
-import { recordingSupported } from '../ui/recorder.js';
+import { recognitionSupported } from '../../core/ui/recognizer.js';
+import { recordingSupported } from '../../core/ui/recorder.js';
 
 export const title = 'Speak';
 
@@ -15,7 +15,7 @@ export async function render(el, ctx) {
 
   const sup = supports();
   await waitForVoices();
-  const voices = japaneseVoices();
+  const voices = targetVoices();
   const sr = recognitionSupported();
   const recOk = recordingSupported();
   const allGood = voices.length > 0 && sr && recOk;

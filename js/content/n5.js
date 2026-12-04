@@ -3,8 +3,8 @@
    passed units, and resolve readings for scaffolded text. */
 import { loadLevel } from './loader.js';
 import { loadStrokes } from '../ui/stroke.js';
-import { progress } from '../store/progress.js';
-import { db } from '../store/db.js';
+import { progress } from '../../core/store/progress.js';
+import { db } from '../../core/store/db.js';
 import { isUnlocked, unlockLevel, nextJlpt } from './kana.js';
 import { isKanji } from '../engine/furigana.js';
 

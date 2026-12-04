@@ -5,14 +5,14 @@ import { loadKana, markGroupPassed, passedGroups } from '../content/kana.js';
 import { stagePathFor } from '../content/kana.js';
 import { strokeDiagram, strokeDiagrams } from '../ui/stroke.js';
 import { tracePad } from '../ui/tracepad.js';
-import { speak, canSpeak, initAudio, stopSpeaking } from '../ui/audio.js';
+import { speak, canSpeak, initAudio, stopSpeaking } from '../../core/ui/audio.js';
 import { kanaWord } from '../ui/kanatext.js';
 import { kanaQuiz, runQuiz } from '../ui/quiz.js';
-import { learnItems } from '../engine/scheduler.js';
-import { days } from '../store/days.js';
-import { settings } from '../store/settings.js';
-import { isTouch } from '../util/platform.js';
-import { toast } from '../ui/toast.js';
+import { learnItems } from '../../core/engine/scheduler.js';
+import { days } from '../../core/store/days.js';
+import { settings } from '../../core/store/settings.js';
+import { isTouch } from '../../core/util/platform.js';
+import { toast } from '../../core/ui/toast.js';
 
 export const title = 'Lesson';
 

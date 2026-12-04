@@ -2,9 +2,9 @@
 import { h, append, icon, jp, formatDate } from '../ui/dom.js';
 import { loadKana } from '../content/kana.js';
 import { parseId } from '../content/ids.js';
-import { progress, STAGE_LABELS } from '../store/progress.js';
+import { progress, STAGE_LABELS } from '../../core/store/progress.js';
 import { strokeDiagram, strokeDiagrams } from '../ui/stroke.js';
-import { speak, canSpeak, initAudio } from '../ui/audio.js';
+import { speak, canSpeak, initAudio } from '../../core/ui/audio.js';
 import { kanaWord } from '../ui/kanatext.js';
 import { kanaLevel } from '../engine/scaffold.js';
 import { pitchDiagram, pitchName } from '../ui/pitch.js';
