@@ -157,6 +157,8 @@ export default {
   pron_unclear_noisy: 'There is too much background noise, or the voice is too quiet, for pitch to be measured honestly. Move somewhere quieter or closer to the microphone.',
   pron_unclear_clipped: 'The recording is distorted (too loud or too close). Move back a little and try again.',
   pron_unclear_none: 'This browser cannot analyse recordings, so there is no score. Listen back and rate yourself.',
+  pron_no_auto: 'No automatic score for this one',
+  pron_no_auto_why: 'Without speech recognition there is nothing here the app can measure by itself. Listen back and rate yourself.',
   pron_no_score_note: 'No score is shown because a guess would be worse than none.',
   pron_sounds_unchecked: 'Speech recognition is not available here, so consonants and vowels were not checked. This result is about {what} only and assumes you said the right words.',
   pron_sr_failed: 'The recogniser returned nothing this time, so consonants and vowels were not checked.',

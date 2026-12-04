@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "hash": "9e6e1592d25ccc1e3dbe6edf55225754ca8320042f01768fdf820be1a60905cb",
+  "hash": "2310cfb11fb6cef92428840f4a54748cba5b22c5f5cc8ab958b52484e70ac620",
   "files": {
     "README.md": "d03f844a9fed0ae52a20d1eb78898b208d8f4d752b5230aa0a4e3ce4d62263cf",
     "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
@@ -29,8 +29,8 @@
     "store/progress.js": "33c14b5e8a3436c1ab5c1258c4a707a79d0b14d6165ecc9f7a9ddb0b96e0fc45",
     "store/pron.js": "ac2ec05febf6fac49d8880cf26069dc4ffd4d80ee8090737f4a2f731dc27d934",
     "store/settings.js": "1854403289459c456edd600d4534ac5d4497a8d21f8ef2b6d3ea270978c12e26",
-    "strings/en.js": "d693d3c655755b1409b9cd91694188ad927c5d99b6e77db008d9b32d47b512d5",
-    "strings/ja.js": "d6375fcfbdbf57ccab0af7afa8d2dbcb6f7b5a52a7fbdc73c33b47cd5d3d84a6",
+    "strings/en.js": "565dcdf42f36aaf5609b2171ce298a7dc9fc4d0ad37f3a3e421c1cc043f40410",
+    "strings/ja.js": "23bea248054c036cec4f6ecde7bd052fe144c3e3d1d22eb92b00d2bec14ccce6",
     "sw-core.js": "d57d2e353fc13183245354d02ffd2cd5e5c691b55d015314a03d3cd43e98133f",
     "test/core.test.mjs": "030fd4bec16b0e3f1ddf04bead119c6c45287f088fb6ad89443a61acef6bf6e1",
     "test/f0.test.mjs": "7467761c1946448d04f0b6f5137babd98f31b5a90dca47e21894cdd848529147",
@@ -49,7 +49,7 @@
     "views/friends.js": "7e7e0701abb13503cf75a12989d9e364bd853501838b28146003a7917c4334ad",
     "views/notfound.js": "2b7b37ccde319c852e6cd6d4682294d7d19d616ba1108c085081a0b0929845f5",
     "views/pron-card.js": "b16095ed9dab8b0bcc9d461c18ea32d27769e42155e481d6c2b69bdd5c938061",
-    "views/pron-coach.js": "5f82b0697cae111d67c8d184781096b3a5d9db75b2d63836297ce20b7799ee19",
+    "views/pron-coach.js": "7725d39c2e97ea31174182d08848f38d31f2994b59d889a013eca99ed6fac1d2",
     "views/pron-drill.js": "44e8a79219453e6069ab9220222c774e4db9e9e7e9c933bae65b3c3a63b3dde6"
   }
 }

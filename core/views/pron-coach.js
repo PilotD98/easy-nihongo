@@ -166,10 +166,17 @@ export function pronCoach(target, { onScore = null } = {}) {
       const reason = out.quality?.reason || 'none';
       const key = { silent: 'pron_unclear_silent', short: 'pron_unclear_short', noisy: 'pron_unclear_noisy', clipped: 'pron_unclear_clipped' }[reason] || 'pron_unclear_none';
       const unsure = out.quality?.ok && out.pros && !out.pros.confident;
-      parts.push(h('div', { class: 'notice notice-warn pron-unclear' }, icon('info'),
-        h('div', null, h('strong', null, t('pron_unclear')),
-          h('p', { class: 'small', style: { margin: '4px 0 0' } }, unsure ? (out.pros.reason || t('pron_no_score_note')) : t(key)),
-          h('p', { class: 'small muted', style: { margin: '4px 0 0' } }, t('pron_no_score_note')))));
+      if (unsure || (out.quality?.ok && !out.pros)) {
+        // The recording was fine; there is simply nothing here the app can score on its own.
+        parts.push(h('div', { class: 'notice pron-unclear' }, icon('info'),
+          h('div', null, h('strong', null, t('pron_no_auto')),
+            h('p', { class: 'small', style: { margin: '4px 0 0' } }, out.pros?.reason || t('pron_no_auto_why')))));
+      } else {
+        parts.push(h('div', { class: 'notice notice-warn pron-unclear' }, icon('info'),
+          h('div', null, h('strong', null, t('pron_unclear')),
+            h('p', { class: 'small', style: { margin: '4px 0 0' } }, t(key)),
+            h('p', { class: 'small muted', style: { margin: '4px 0 0' } }, t('pron_no_score_note')))));
+      }
     }
 
     // 3. Sounds (from recognition).
