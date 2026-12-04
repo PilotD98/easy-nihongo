@@ -153,6 +153,17 @@ Available now:
   play it back next to the native voice. Recordings stay in memory on the
   device. Where speech recognition is unavailable this is the main path, with
   self-rating; nothing broken is ever shown.
+- **Pronunciation coach** (in every speaking line and under Speak →
+  Pronunciation practice): records you, plays your recording back after the
+  model voice, and checks the beats: long vowels, small っ and ん are tallied
+  separately. For the kana-stage words that carry a pitch-accent number it
+  also tracks the pitch of your recording and compares where it drops with the
+  dictionary accent, drawn as your line over the target high/low pattern.
+  Where the browser has no speech recognition (apps installed to the iPhone
+  home screen) only pitch is judged and the card says so. Everything runs on
+  the device. When the recording is too quiet or noisy to measure, it says
+  "couldn't hear clearly" and shows no score. The sounds you miss most come
+  back first in practice.
 - **Pitch accent** diagrams (high/low line over the mora) for 125 kana-stage
   words, on item pages and in speaking sets, with the standard pattern names.
 - **Audio** at natural (1.0×) and slow (0.7×) speed everywhere, plus a
@@ -207,6 +218,8 @@ service worker needs `localhost` or HTTPS.
 Other scripts:
 
 ```bash
+npm test                            # node tests: core engine + mora, pitch accent
+npm run check-core                  # shared engine manifest + service worker precache list
 node scripts/validate-content.mjs   # check curriculum data
 node scripts/make-icons.mjs         # regenerate PWA icons
 node scripts/fetch-kanjivg.mjs hiragana   # refresh stroke data from KanjiVG (also: katakana, chars …)
@@ -277,21 +290,45 @@ curriculum and scans for accidentally committed secrets before deploying.
 ```
 index.html               app shell
 manifest.webmanifest     PWA manifest
-sw.js                    service worker (precache shell, cache data and fonts)
-css/                     tokens (theme, sizes), base, layout, components
-js/app.js                boot
-js/router.js             hash router with lazy-loaded views
-js/store/                db (IndexedDB + fallback), settings, progress, days, backup
-js/ui/                   dom helpers, toast, dialog, search, shortcuts, audio, stroke diagrams, trace pad, quiz, kana text, recognizer, recorder, pitch
-js/engine/               fsrs (scheduler maths), scheduler (daily plan, queue), romaji (IME), scaffold (display levels), mora (beat alignment, tips), furigana (alignment, markup), placement
-js/content/              content loader (lazy per level), ID helpers, kana stage helpers
-js/util/platform.js      capability detection, install prompt, connectivity
-js/views/                home, learn, orientation, kana-stage, lesson, exam, n5-stage, unit, reading, item, review, speak, speak-session, read, progress, placement, mock, settings, about
+sw.js                    service worker configuration (version, precache list); logic in core/sw-core.js
+core/                    the engine shared with Easy Chinese (see below and core/README.md)
+css/                     theme (fonts, accent colours), lesson, n5
+js/app.js                registers the language pack, then core/boot.js
+js/lang/                 pack.js (the language pack), pron.js (pronunciation adapter), en.js (strings for core)
+js/ui/                   dom (jp, ruby), stroke diagrams, trace pad, quiz, kana text, kanji text, pitch
+js/engine/               romaji (IME), scaffold (display levels), mora (beat alignment, tips), accent (pitch accent), furigana, speech-text, placement
+js/content/              content loader (lazy per level), ID helpers, kana and N5 stage helpers, speaking sets
+js/views/                home, learn, orientation, kana-stage, lesson, exam, n5-stage, unit, reading, item, review, speak, speak-session, read, progress, placement, mock, settings, about, guides
 data/                    curriculum JSON (orientation, kana, katakana, speaking, situations, guides, n5/ … n1/, strokes/; SCHEMA.md)
-scripts/                 serve.mjs, validate-content.mjs, make-icons.mjs, fetch-kanjivg.mjs, fetch-edrdg.mjs
+scripts/                 serve.mjs, validate-content.mjs, check-core.mjs, sync-core.mjs, test.mjs, make-icons.mjs, fetch-kanjivg.mjs, fetch-edrdg.mjs
 scripts/authoring/       per-level sources (kanji, vocab, grammar, readings) and the build-level / check-vocab pipeline
+test/                    node tests for this app's language modules
 .github/workflows/       GitHub Pages deployment
 ```
+
+## Shared engine (`core/`)
+
+This app and its sibling [Easy Chinese](https://github.com/PilotD98/easy-chinese) run on
+one engine. Everything that is the same in both lives in `core/` (scheduling,
+storage, backup, profiles, friend streaks, router, generic UI, text-to-speech,
+pitch tracking, the pronunciation coach, shared styles, service worker logic).
+Each app adds a language pack in `js/lang/pack.js` and its own language modules
+and views in `js/`. See `core/README.md` for the interface.
+
+`core/` must be byte-identical in the two repositories. To change it:
+
+```bash
+# 1. edit core/ in ONE repo, then
+node scripts/check-core.mjs --write        # regenerate core/MANIFEST.json and core/sw-files.js
+node scripts/sync-core.mjs ../easy-chinese   # copy core/ to the sibling checkout
+# 2. in BOTH repos
+npm test && npm run validate && npm run check-core
+# 3. bump VERSION in each sw.js, commit both repos
+```
+
+`npm run check-core` verifies the hash manifest and that `sw.js` precaches
+every file under `js/` and `css/`. The deploy workflow runs it, and it never
+needs the sibling repository. Both repos must report the same core hash.
 
 See `data/SCHEMA.md` for the content schema and `CONTRIBUTING.md` for how to
 add or correct curriculum.
@@ -330,7 +367,9 @@ commercial textbooks or apps.
 
 Easy Nihongo makes no network requests except to load its own files, its
 open-licensed curriculum data and the Noto fonts from Google Fonts (cached
-after first use). There are no analytics, no trackers and no accounts. All
+after first use). The one exception is optional: if you turn on
+friend streaks, your nickname, which app you use and the dates you studied
+are sent to the Friend Streak service, and nothing else. There are no analytics, no trackers and no accounts. All
 progress is stored on your device and only leaves it when you export a backup.
 There are no accounts: profiles are local to the device and browser, and
 moving between devices is done with export and import.

@@ -108,7 +108,18 @@ do not reuse its ID for something else.
 ## Code changes
 
 The app is plain ES modules with no build step and no dependencies. Keep it that
-way unless there is a strong reason. Run the app locally with:
+way unless there is a strong reason.
+
+- `core/` is shared with Easy Chinese and must stay byte-identical in both
+  repositories. Change core once, run sync, commit both:
+  `node scripts/check-core.mjs --write`, then
+  `node scripts/sync-core.mjs ../easy-chinese`, then run `npm test` in both
+  repos and commit both. Never edit `core/` in only one repo.
+- Everything Japanese-specific (kana, mora, furigana, pitch accent, content
+  loaders, views) lives in `js/`; `js/lang/pack.js` is the only thing core
+  knows about this app. Do not change the storage names in the pack:
+  installed apps keep their data under them (`test/pack.test.mjs` guards this).
+- Before a pull request: `npm test`, `npm run validate`, `npm run check-core`. Run the app locally with:
 
 ```bash
 node scripts/serve.mjs
@@ -116,8 +127,9 @@ node scripts/serve.mjs
 
 Then open http://localhost:5173/. Test on a 375px-wide viewport and on desktop,
 with the browser offline after a first load, and with the console open: no
-errors. If you change any file listed in `sw.js`, bump its `VERSION` so installed
-apps pick up the change.
+errors. If you change any shell file, bump `VERSION` in `sw.js` so installed
+apps pick up the change; if you add or remove a file under `js/` or `css/`,
+update the `shell` list there (`npm run check-core` tells you what is missing).
 
 ## Opening a pull request
 
