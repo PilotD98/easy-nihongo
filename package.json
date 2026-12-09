@@ -1,6 +1,6 @@
 {
   "name": "easy-nihongo",
-  "version": "0.1.0",
+  "version": "1.6.1",
   "private": true,
   "description": "Easy Nihongo — a calm, offline-first Japanese learning app (zero to JLPT N1) that deploys as a static site.",
   "type": "module",

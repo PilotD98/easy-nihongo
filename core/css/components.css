@@ -41,6 +41,7 @@
 .card-title { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-3); }
 .card-title h2 { margin: 0; }
 .card-accent { background: var(--accent-soft); border-color: transparent; }
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 
 /* Page header */
 .page-head { margin-bottom: var(--s-5); }
@@ -49,6 +50,10 @@
 
 /* Stats */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--s-3); }
+/* Exactly three figures sit in one row, even on a phone, instead of leaving one on its own. */
+.stat-grid:has(> .stat:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+.stat-grid:has(> .stat:nth-child(3):last-child) .stat { padding: var(--s-3) var(--s-2) var(--s-3) var(--s-3); }
+.stat-grid:has(> .stat:nth-child(3):last-child) .stat-label { font-size: .75rem; }
 .stat { padding: var(--s-3); border-radius: var(--radius-sm); background: var(--surface-2); }
 .stat .stat-value { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
 .stat .stat-label { font-size: .8rem; color: var(--text-2); margin-top: 2px; }

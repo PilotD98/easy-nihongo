@@ -1,7 +1,8 @@
 /* Speak: hub with capability check and the four practice modes.
    Routes: #/speak, #/speak/<setId> (session) */
 import { h, append, icon, jp } from '../ui/dom.js';
-import { supports, targetVoices, waitForVoices, osName, isIOS } from '../../core/util/platform.js';
+import { supports, targetVoices, osName, isIOS } from '../../core/util/platform.js';
+import { initAudio } from '../../core/ui/audio.js';
 import { settings } from '../../core/store/settings.js';
 import { toast } from '../../core/ui/toast.js';
 import { speakingMenu, MODES, LEVEL_LABEL } from '../content/speaking.js';
@@ -15,7 +16,7 @@ export async function render(el, ctx) {
   if (ctx.segs[1]) { const m = await import('./speak-session.js'); return m.render(el, ctx); }
 
   const sup = supports();
-  await waitForVoices();
+  await initAudio(); // shared, remembered wait for the voice list (waiting afresh here cost 3 s on every visit when the device has no voices)
   const voices = targetVoices();
   const sr = recognitionSupported();
   const recOk = recordingSupported();

@@ -50,6 +50,10 @@ rt.py { font-family: var(--font-ui); font-size: .5em; letter-spacing: 0; }
 /* Focus: always visible for keyboard users */
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+/* The router moves focus to the page heading (or the view) after each navigation so
+   screen readers announce the new page. That focus is not something the learner asked
+   for, so it gets no ring; the heading is not a tab stop. */
+h1[tabindex="-1"]:focus-visible, .view:focus-visible { outline: none; }
 
 /* Screen-reader only */
 .sr-only {

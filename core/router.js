@@ -33,9 +33,19 @@ export function navigate(path, { replace = false } = {}) {
 
 export function currentRoute() { return parseHash().route; }
 
+/* Pages that have no nav entry of their own light up the section they belong to,
+   so the tab bar always shows where the learner is. */
+const NAV_PARENT = {
+  lesson: 'learn', unit: 'learn', guides: 'learn', placement: 'learn', mock: 'learn', exam: 'learn',
+  pron: 'speak', about: 'settings'
+};
+
 function setActiveNav(route) {
-  document.querySelectorAll('[data-route]').forEach((a) => {
-    if (a.dataset.route === route) a.setAttribute('aria-current', 'page');
+  // Links only: the view container carries data-route too (for layout), and is not a nav entry.
+  const hasOwn = !!document.querySelector(`a[data-route="${CSS.escape(route)}"]`);
+  const active = hasOwn ? route : (NAV_PARENT[route] || route);
+  document.querySelectorAll('a[data-route]').forEach((a) => {
+    if (a.dataset.route === active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
 }
@@ -80,6 +90,8 @@ async function render() {
   document.title = titleOf(mod);
   setActiveNav(ctx.route);
   container.setAttribute('aria-busy', 'false');
+  // Restart the short fade-in for the new page (see layout.css).
+  container.classList.remove('view-enter'); void container.offsetWidth; container.classList.add('view-enter');
 
   // Move focus to the page heading for screen-reader and keyboard users.
   const heading = container.querySelector('h1');

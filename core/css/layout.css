@@ -39,7 +39,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 .mainnav a .icon { width: 24px; height: 24px; }
+.mainnav a { position: relative; transition: color var(--dur) var(--ease), background var(--dur) var(--ease); }
 .mainnav a[aria-current="page"] { color: var(--accent); }
+/* Small marker above the current tab so the selected tab does not rely on colour alone. */
+.mainnav a[aria-current="page"]::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 24px; height: 3px; margin-left: -12px;
+  border-radius: 0 0 3px 3px; background: var(--accent);
+}
 .mainnav a.nav-desktop-only { display: none; }
 .nav-secondary[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
 
@@ -49,6 +55,22 @@
   padding: var(--s-4) max(var(--s-4), var(--sa-right)) calc(var(--tabbar-h) + var(--sa-bottom) + var(--s-6)) max(var(--s-4), var(--sa-left));
 }
 .container { max-width: var(--content-max); margin: 0 auto; }
+
+/* A view that takes a moment to appear (first load of a level, voices still loading)
+   shows a quiet spinner instead of a blank page. It waits a beat so fast views never flash it. */
+@keyframes view-spin { to { transform: rotate(360deg); } }
+@keyframes view-wait { from { opacity: 0; } to { opacity: 1; } }
+.view[aria-busy="true"]:empty::after {
+  content: ""; display: block; width: 28px; height: 28px; margin: 18vh auto 0;
+  grid-column: 1 / -1; justify-self: center;   /* some routes lay the view out as a grid */
+  border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%;
+  animation: view-spin .8s linear infinite, view-wait .2s ease .25s both;
+}
+/* Each page fades in as it arrives (the router adds the class once per navigation).
+   --dur is 0 when motion is reduced, which switches this off. Opacity only: a transform
+   here would re-anchor anything fixed or sticky inside the page while it ran. */
+@keyframes view-in { from { opacity: 0; } to { opacity: 1; } }
+.view.view-enter { animation: view-in calc(var(--dur) * 1.25) var(--ease); }
 .view > * { max-width: var(--content-max); margin-left: auto; margin-right: auto; }
 
 /* Desktop: sidebar navigation */
@@ -69,6 +91,7 @@
   }
   .mainnav a:hover { background: var(--surface-2); color: var(--text); }
   .mainnav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+  .mainnav a[aria-current="page"]::before { content: none; }
   .mainnav a.nav-desktop-only { display: flex; }
   .topbar .nav-secondary { display: none; }
   .view { flex: 1; min-width: 0; padding: var(--s-6) var(--s-6) var(--s-7); }
@@ -93,6 +116,6 @@
   .view[data-route="read"] > .card { grid-column: 1 / -1; }
   .view[data-route="settings"] > .settings-group { margin-bottom: 0; }
   /* Home: plan beside placement, set-up beside its note; the closing note spans. */
-  .view[data-route="home"] > .card-accent { grid-column: auto; }
+  .view[data-route="home"] > .card-accent { grid-column: auto; align-self: start; }
   .view[data-route] > p { grid-column: 1 / -1; }
 }

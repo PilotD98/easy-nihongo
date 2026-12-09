@@ -37,6 +37,11 @@ export async function boot() {
 
   registerServiceWorker();
 
+  // Start loading the speech voices now. Lessons wait for the voice list before they
+  // draw, and some browsers take seconds to report it; asking early means that wait
+  // is usually over before the first lesson is opened.
+  import('./ui/audio.js').then((m) => m.initAudio()).catch(() => {});
+
   // Friend streaks: reveal the nav entry and catch up any days studied offline.
   import('./store/friends.js').then((m) => {
     if (!m.friendsAvailable()) return;
