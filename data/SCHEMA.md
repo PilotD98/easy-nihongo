@@ -78,9 +78,12 @@ group may only use characters introduced in that group or an earlier one
 ]
 ```
 
-Rules: `examples` must reference existing vocabulary IDs. The validator warns
-when an example word uses kanji not yet taught at that point; that is allowed
-only if the word is marked `furiganaException`.
+Rules: `examples` must reference existing vocabulary IDs, and every example must
+be a word the learner already knows or learns in the kanji's own unit; the
+validator fails on a word from a later unit. Every kanji has at least one
+example. When the only words that use a kanji come later, the build moves the
+nearest one up into the kanji's unit and marks it `furiganaException`, so its
+not-yet-taught kanji carry furigana (`scripts/authoring/examples.mjs`).
 
 ## Vocabulary (`<level>/vocab.json`)
 

@@ -9,7 +9,7 @@
    `node scripts/check-core.mjs` fails if a file under js/ or css/ is missing
    from `shell` below. Core's own files are listed in core/sw-files.js. */
 
-const VERSION = '1.6.1';
+const VERSION = '1.6.2';
 
 self.SW_CONFIG = {
   version: VERSION,

@@ -385,8 +385,7 @@
   ],
   "mnemonic": "A roof (宀) over \"correct\" (正) settled: to fix, to decide.",
   "examples": [
-   "vocab:n4:yotei-予定",
-   "vocab:n3:teiki-定期"
+   "vocab:n4:yotei-予定"
   ]
  },
  {
@@ -1119,8 +1118,7 @@
   ],
   "mnemonic": "A person (亻) holding a child in cloth (呆): to keep, to protect.",
   "examples": [
-   "vocab:n3:hozon-保存",
-   "vocab:n3:hoken-保険"
+   "vocab:n3:hozon-保存"
   ]
  },
  {
@@ -1150,8 +1148,7 @@
   ],
   "mnemonic": "Oneself (己) with a stick (攵): to reform, to revise.",
   "examples": [
-   "vocab:n3:aratamete-改めて",
-   "vocab:n3:kairyou-改良"
+   "vocab:n3:aratamete-改めて"
   ]
  },
  {
@@ -1372,8 +1369,7 @@
   ],
   "mnemonic": "Bamboo (竹) tablets in order: ordinal prefix (第一).",
   "examples": [
-   "vocab:n3:daiichi-第一",
-   "vocab:n3:shidai-次第"
+   "vocab:n3:daiichi-第一"
   ]
  },
  {
@@ -1532,8 +1528,7 @@
   ],
   "mnemonic": "Water (氵) and a tongue (舌): lively, activity.",
   "examples": [
-   "vocab:n5:seikatsu-生活",
-   "vocab:n3:shuushokukatsudou-就職活動"
+   "vocab:n5:seikatsu-生活"
   ]
  },
  {
@@ -1811,8 +1806,7 @@
   ],
   "mnemonic": "A tree (木) and moreover (且): to inspect.",
   "examples": [
-   "vocab:n3:chousa-調査",
-   "vocab:n3:kensa-検査"
+   "vocab:n3:chousa-調査"
   ]
  },
  {
@@ -2024,8 +2018,7 @@
   ],
   "mnemonic": "Half (半) with a knife (刂): to judge, a seal.",
   "examples": [
-   "vocab:n3:handan-判断",
-   "vocab:n3:hyouban-評判"
+   "vocab:n3:handan-判断"
   ]
  },
  {
@@ -2338,8 +2331,7 @@
   ],
   "mnemonic": "A person (亻) carrying a load: to entrust, duty.",
   "examples": [
-   "vocab:n3:makaseru-任せる",
-   "vocab:n3:sekinin-責任"
+   "vocab:n3:makaseru-任せる"
   ]
  },
  {
@@ -2912,8 +2904,7 @@
   ],
   "mnemonic": "A person (亻) at the market stall (賈): price, value.",
   "examples": [
-   "vocab:n3:kakaku-価格",
-   "vocab:n3:hyouka-評価"
+   "vocab:n3:kakaku-価格"
   ]
  },
  {
@@ -3417,8 +3408,8 @@
   "examples": [
    "vocab:n4:goukaku-合格",
    "vocab:n4:seikaku-性格",
-   "vocab:n3:shikaku-資格",
-   "vocab:n3:kakaku-価格"
+   "vocab:n3:kakaku-価格",
+   "vocab:n3:shikaku-資格"
   ]
  },
  {
@@ -3575,8 +3566,7 @@
   ],
   "mnemonic": "Rice (禾) exchanged (兑): tax.",
   "examples": [
-   "vocab:n4:zeikin-税金",
-   "vocab:n3:shouhizei-消費税"
+   "vocab:n4:zeikin-税金"
   ]
  },
  {
@@ -4168,8 +4158,7 @@
   ],
   "mnemonic": "Clothes (衤) and a field (甫): to supplement.",
   "examples": [
-   "vocab:n3:oginau-補う",
-   "vocab:n3:kouho-候補"
+   "vocab:n3:oginau-補う"
   ]
  },
  {
@@ -4264,10 +4253,10 @@
   ],
   "mnemonic": "A hand (又) gathering: to collect, income.",
   "examples": [
+   "vocab:n3:ryoushuusho-領収書",
    "vocab:n3:shuunyuu-収入",
    "vocab:n3:kaishuu-回収",
-   "vocab:n3:osameru-収める",
-   "vocab:n3:ryoushuusho-領収書"
+   "vocab:n3:osameru-収める"
   ]
  },
  {
@@ -5184,8 +5173,7 @@
   ],
   "mnemonic": "A halberd (戈) stopped (止): military.",
   "examples": [
-   "vocab:n3:bushi-武士",
-   "vocab:n3:buki-武器"
+   "vocab:n3:bushi-武士"
   ]
  },
  {
@@ -5845,8 +5833,7 @@
   ],
   "mnemonic": "A road (辶) and a sword (刀): an edge, vicinity.",
   "examples": [
-   "vocab:n3:atari-辺り",
-   "vocab:n3:shuuhen-周辺"
+   "vocab:n3:atari-辺り"
   ]
  },
  {
@@ -5877,8 +5864,7 @@
   ],
   "mnemonic": "A road (辶) and an announcement (告): to make, to build.",
   "examples": [
-   "vocab:n3:tsukuru-造る",
-   "vocab:n3:seizou-製造"
+   "vocab:n3:tsukuru-造る"
   ]
  },
  {
@@ -6319,8 +6305,7 @@
   ],
   "mnemonic": "A tree (木) at the extreme (亟): extreme, a pole.",
   "examples": [
-   "vocab:n3:kiwamete-極めて",
-   "vocab:n3:sekkyokuteki-積極的"
+   "vocab:n3:kiwamete-極めて"
   ]
  },
  {
@@ -6350,8 +6335,7 @@
   ],
   "mnemonic": "Rice (禾) that is heavy (重) with seed: a kind, a seed.",
   "examples": [
-   "vocab:n3:tane-種",
-   "vocab:n3:shurui-種類"
+   "vocab:n3:tane-種"
   ]
  },
  {
@@ -7198,8 +7182,7 @@
   ],
   "mnemonic": "A hand holding a record: history.",
   "examples": [
-   "vocab:n5:rekishi-歴史",
-   "vocab:n3:rekishiteki-歴史的"
+   "vocab:n5:rekishi-歴史"
   ]
  },
  {
@@ -8178,8 +8161,7 @@
   ],
   "mnemonic": "A person (亻) building (建): healthy.",
   "examples": [
-   "vocab:n4:kenkou-健康",
-   "vocab:n3:kenkouteki-健康的"
+   "vocab:n4:kenkou-健康"
   ]
  },
  {
@@ -8267,8 +8249,8 @@
   "mnemonic": "A talent (才) and a child (子): to exist.",
   "examples": [
    "vocab:n4:gozonji-ご存じ",
-   "vocab:n3:sonzai-存在",
    "vocab:n3:hozon-保存",
+   "vocab:n3:sonzai-存在",
    "vocab:n3:seizon-生存"
   ]
  },

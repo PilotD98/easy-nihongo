@@ -199,7 +199,10 @@
   "vocab": [
    "vocab:n3:kuwaeru-加える",
    "vocab:n3:kuwawaru-加わる",
-   "vocab:n3:aratamete-改めて"
+   "vocab:n3:setsubi-設備",
+   "vocab:n3:hozon-保存",
+   "vocab:n3:aratamete-改めて",
+   "vocab:n3:ryoushuusho-領収書"
   ],
   "grammar": [
    "gram:n3:wake-ni-wa-ikanai",
@@ -222,6 +225,7 @@
    "kanji:支"
   ],
   "vocab": [
+   "vocab:n3:kenri-権利",
    "vocab:n3:kiji-記事",
    "vocab:n3:kisha-記者",
    "vocab:n3:kioku-記憶",
@@ -357,6 +361,7 @@
    "vocab:n3:gun-軍",
    "vocab:n3:houkokusho-報告書",
    "vocab:n3:koukoku-広告",
+   "vocab:n3:handan-判断",
    "vocab:n3:mitomeru-認める",
    "vocab:n3:tsugeru-告げる",
    "vocab:n3:hanmen-反面",
@@ -385,7 +390,6 @@
   "vocab": [
    "vocab:n3:dantai-団体",
    "vocab:n3:soshiki-組織",
-   "vocab:n3:kenri-権利",
    "vocab:n3:jiken-事件",
    "vocab:n3:genzai-現在",
    "vocab:n3:rieki-利益",
@@ -537,6 +541,7 @@
    "vocab:n3:ryouhou-両方",
    "vocab:n3:ryoute-両手",
    "vocab:n3:kawa-革",
+   "vocab:n3:kakaku-価格",
    "vocab:n3:keishiki-形式",
    "vocab:n3:seishiki-正式",
    "vocab:n3:houshiki-方式",
@@ -641,7 +646,6 @@
   "vocab": [
    "vocab:n3:kekkyoku-結局",
    "vocab:n3:shikaku-資格",
-   "vocab:n3:kakaku-価格",
    "vocab:n3:kakkou-格好",
    "vocab:n3:utagau-疑う",
    "vocab:n3:gimon-疑問",
@@ -790,7 +794,6 @@
    "kanji:石"
   ],
   "vocab": [
-   "vocab:n3:handan-判断",
    "vocab:n3:oginau-補う",
    "vocab:n3:sugureru-優れる",
    "vocab:n3:yuushuu-優秀",
@@ -798,8 +801,7 @@
    "vocab:n3:shuunyuu-収入",
    "vocab:n3:osameru-収める",
    "vocab:n3:kufuu-工夫",
-   "vocab:n3:kaishuu-回収",
-   "vocab:n3:ryoushuusho-領収書"
+   "vocab:n3:kaishuu-回収"
   ],
   "grammar": [
    "gram:n3:mono-no",
@@ -858,7 +860,6 @@
    "vocab:n3:tenji-展示",
    "vocab:n3:hatten-発展",
    "vocab:n3:dounyuu-導入",
-   "vocab:n3:setsubi-設備",
    "vocab:n3:jitaku-自宅",
    "vocab:n3:juutaku-住宅",
    "vocab:n3:higai-被害",
@@ -1668,7 +1669,6 @@
   "vocab": [
    "vocab:n3:sonzai-存在",
    "vocab:n3:sokudo-速度",
-   "vocab:n3:hozon-保存",
    "vocab:n3:seizon-生存",
    "vocab:n3:hikoujou-飛行場",
    "vocab:n3:korosu-殺す",

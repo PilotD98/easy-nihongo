@@ -870,6 +870,7 @@
   "vocab": [
    "vocab:n1:teikei-提携",
    "vocab:n1:akushu-握手",
+   "vocab:n1:shunbin-俊敏",
    "vocab:n1:zeni-銭",
    "vocab:n1:kinsen-金銭",
    "vocab:n1:shibui-渋い",
@@ -944,7 +945,6 @@
    "kanji:裕"
   ],
   "vocab": [
-   "vocab:n1:shunbin-俊敏",
    "vocab:n1:toumeikan-透明感",
    "vocab:n1:sukeru-透ける",
    "vocab:n1:tsunamikeihou-津波警報",
@@ -1335,6 +1335,7 @@
    "vocab:n1:odosu-脅す",
    "vocab:n1:kyoui-脅威",
    "vocab:n1:shigeru-茂る",
+   "vocab:n1:gisei-犠牲",
    "vocab:n1:hata-旗",
    "vocab:n1:kokki-国旗"
   ],
@@ -1519,6 +1520,7 @@
    "vocab:n1:heisa-閉鎖",
    "vocab:n1:irodori-彩り",
    "vocab:n1:shikisai-色彩",
+   "vocab:n1:masatsu-摩擦",
    "vocab:n1:hagemu-励む",
    "vocab:n1:gekirei-激励",
    "vocab:n1:tate-縦",
@@ -1581,7 +1583,6 @@
   "vocab": [
    "vocab:n1:koutei-皇帝",
    "vocab:n1:chitsujo-秩序",
-   "vocab:n1:gisei-犠牲",
    "vocab:n1:giseisha-犠牲者",
    "vocab:n1:hasshou-発祥",
    "vocab:n1:kisshou-吉祥",
@@ -1972,6 +1973,7 @@
    "vocab:n1:satoru-悟る",
    "vocab:n1:tenpo-店舗",
    "vocab:n1:hosou-舗装",
+   "vocab:n1:ninshin-妊娠",
    "vocab:n1:jukuren-熟練",
    "vocab:n1:seijuku-成熟",
    "vocab:n1:on-恩",
@@ -2182,7 +2184,6 @@
    "kanji:荘"
   ],
   "vocab": [
-   "vocab:n1:masatsu-摩擦",
    "vocab:n1:bunmyaku-文脈",
    "vocab:n1:sanmyaku-山脈",
    "vocab:n1:taki-滝",
@@ -2266,7 +2267,8 @@
    "vocab:n1:rouhi-浪費",
    "vocab:n1:anettai-亜熱帯",
    "vocab:n1:ichiran-一覧",
-   "vocab:n1:kanran-観覧"
+   "vocab:n1:kanran-観覧",
+   "vocab:n1:sagi-詐欺"
   ],
   "grammar": [
    "gram:n1:ni-mo-mashite"
@@ -2362,7 +2364,6 @@
   ],
   "vocab": [
    "vocab:n1:mujun-矛盾",
-   "vocab:n1:sagi-詐欺",
    "vocab:n1:choukoku-彫刻",
    "vocab:n1:horu-彫る",
    "vocab:n1:heion-平穏",
@@ -2610,7 +2611,6 @@
    "kanji:奉"
   ],
   "vocab": [
-   "vocab:n1:ninshin-妊娠",
    "vocab:n1:shizumeru-鎮める",
    "vocab:n1:chinsei-鎮静",
    "vocab:n1:doukutsu-洞窟",
@@ -3465,6 +3465,7 @@
   ],
   "vocab": [
    "vocab:n1:han-藩",
+   "vocab:n1:sata-沙汰",
    "vocab:n1:baitai-媒体",
    "vocab:n1:shokubai-触媒",
    "vocab:n1:niwatori-鶏",
@@ -3948,6 +3949,7 @@
   ],
   "vocab": [
    "vocab:n1:ikaku-威嚇",
+   "vocab:n1:dekoboko-凸凹",
    "vocab:n1:in-韻",
    "vocab:n1:yoin-余韻",
    "vocab:n1:shimo-霜",
@@ -4015,7 +4017,6 @@
   ],
   "vocab": [
    "vocab:n1:tanren-鍛錬",
-   "vocab:n1:dekoboko-凸凹",
    "vocab:n1:hekomu-凹む",
    "vocab:n1:tsuya-艶",
    "vocab:n1:adeyaka-艶やか",
@@ -4089,7 +4090,8 @@
    "vocab:n1:taida-怠惰",
    "vocab:n1:yaban-野蛮",
    "vocab:n1:ousei-旺盛",
-   "vocab:n1:ichimanen-壱万円"
+   "vocab:n1:ichimanen-壱万円",
+   "vocab:n1:ruri-瑠璃"
   ],
   "grammar": [
    "gram:n1:o-hikaete"
@@ -4203,7 +4205,6 @@
   ],
   "vocab": [
    "vocab:n1:kassai-喝采",
-   "vocab:n1:sata-沙汰",
    "vocab:n1:saihai-采配",
    "vocab:n1:gyoji-御璽",
    "vocab:n1:shakui-爵位",
@@ -4282,7 +4283,6 @@
    "kanji:瞭"
   ],
   "vocab": [
-   "vocab:n1:ruri-瑠璃",
    "vocab:n1:meiryou-明瞭",
    "vocab:n1:ichimokuryouzen-一目瞭然",
    "vocab:n1:ajiwau-味わう",

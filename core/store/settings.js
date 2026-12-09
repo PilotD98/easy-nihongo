@@ -58,6 +58,7 @@ export const settings = {
     const s = st();
     const root = document.documentElement;
     for (const k of appearanceKeys) root.dataset[k] = s[k];
+    syncThemeColor(root.dataset.theme);
     try {
       const mirror = {};
       for (const k of mirrorKeys) mirror[k] = s[k];
@@ -70,4 +71,16 @@ export const settings = {
 export function savedLanguage() {
   try { const a = JSON.parse(localStorage.getItem(appearanceKeyFor()) || 'null'); return a?.language || 'en'; }
   catch { return 'en'; }
+}
+
+/* The browser / status bar colour. index.html declares one theme-color per system scheme;
+   when the learner forces Light or Dark in Settings, both are pointed at that theme's colour
+   so the bar matches the page, and "System" puts the declared values back. */
+function syncThemeColor(theme) {
+  if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+  const metas = [...document.querySelectorAll('meta[name="theme-color"][media]')];
+  if (!metas.length) return;
+  for (const m of metas) if (!m.dataset.declared) m.dataset.declared = m.content;
+  const forced = theme === 'dark' || theme === 'light' ? metas.find((m) => m.media.includes(`prefers-color-scheme: ${theme}`)) : null;
+  for (const m of metas) m.content = forced ? forced.dataset.declared : m.dataset.declared;
 }

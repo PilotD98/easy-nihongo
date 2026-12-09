@@ -1428,6 +1428,7 @@
    "kanji:杯"
   ],
   "vocab": [
+   "vocab:n2:kanpai-乾杯",
    "vocab:n2:kouritsu-効率",
    "vocab:n2:seisansei-生産性",
    "vocab:n2:tenken-点検",
@@ -1818,7 +1819,6 @@
    "kanji:忙"
   ],
   "vocab": [
-   "vocab:n2:kanpai-乾杯",
    "vocab:n2:bou-棒",
    "vocab:n2:inoru-祈る",
    "vocab:n2:kaminoke-髪の毛",

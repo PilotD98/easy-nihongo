@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { kanaToRomaji } from '../../js/engine/romaji.js';
 import { markUnknown, segments, isKanji, markupToKana } from '../../js/engine/furigana.js';
+import { assignExamples } from './examples.mjs';
 
 const __dir = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dir, '../..');
@@ -100,14 +101,13 @@ rows.forEach((r, i) => {
 
 /* ---------- readings for kanji runs, from this level's and earlier vocabulary ---------- */
 const allVocab = [...vocab, ...priorVocab];
-// Example words for each kanji: this level's words first, then words from earlier levels (already known).
-for (const k of kanji) {
-  const unitOf = (v) => (v.level === LEVEL ? v.unit : 0);
-  const cands = allVocab.filter((v) => v.jp.includes(k.char)).sort((a, b) => unitOf(a) - unitOf(b) || (b.common ? 1 : 0) - (a.common ? 1 : 0) || a.jp.length - b.jp.length);
-  const early = cands.filter((v) => unitOf(v) <= k.unit).slice(0, 4);
-  const later = cands.filter((v) => unitOf(v) > k.unit).slice(0, Math.max(0, 2 - early.length));
-  k.examples = [...early, ...later].map((v) => v.id);
-  if (!k.examples.length) problems.push(`no example word for ${k.char}`);
+// Example words for each kanji: only words already known or taught in the kanji's own unit.
+// A kanji with no such word gets its nearest later word moved up into its unit (see examples.mjs),
+// so this runs before the units are assembled below.
+{
+  const res = assignExamples({ level: LEVEL, kanji, vocab, priorVocab });
+  problems.push(...res.problems);
+  for (const m of res.moved) console.log(`moved ${m.jp} from unit ${m.from} to unit ${m.to}: first word for ${m.for}`);
 }
 const runMap = new Map();
 for (const v of allVocab) for (const sg of segments(v.jp, v.kana)) if (sg.ruby && [...sg.text].every(isKanji) && !runMap.has(sg.text)) runMap.set(sg.text, sg.ruby);

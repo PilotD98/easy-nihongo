@@ -7,7 +7,7 @@
      - kana group words use only characters already introduced
      - vocabulary uses only kanji taught earlier, unless marked furiganaException
      - grammar examples/exercises and readings use only taught kanji, unless wrapped in {漢字|かんじ}
-     - kanji example words reference existing vocabulary (warns if the word comes later)
+     - kanji example words reference existing vocabulary that is already taught by the kanji's unit
    Exit code 1 on errors. Warnings do not fail the build. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -261,7 +261,7 @@ for (const [levelId, data] of Object.entries(levelData)) {
       for (const sid of v.sentences || []) if (!ids.has(sid)) warn(`${rel} ${v.jp}`, `references unknown sentence id ${sid}`);
     }
   }
-  // Kanji examples reference existing vocab, ideally already known
+  // Kanji examples reference existing vocab that the learner knows by the end of the kanji's unit
   if (data.kanji) {
     const { rel, json } = data.kanji;
     for (const k of json || []) {
@@ -269,7 +269,7 @@ for (const [levelId, data] of Object.entries(levelData)) {
         const v = vocabById.get(vid);
         if (!v) { err(`${rel} ${k.char}`, `example ${vid} is not a known vocabulary id`); continue; }
         const li = LEVEL_ORDER.indexOf(v.level), lj = LEVEL_ORDER.indexOf(k.level);
-        if (li > lj || (li === lj && Math.floor(v.order / 100) > Math.floor(k.order / 100))) warn(`${rel} ${k.char}`, `example ${vid} is taught after this kanji`);
+        if (li > lj || (li === lj && Math.floor(v.order / 100) > Math.floor(k.order / 100))) err(`${rel} ${k.char}`, `example ${vid} is taught after this kanji (run node scripts/authoring/reassign-examples.mjs)`);
         if (!v.jp.includes(k.char)) err(`${rel} ${k.char}`, `example ${vid} (${v.jp}) does not contain ${k.char}`);
       }
     }

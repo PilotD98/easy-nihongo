@@ -50,8 +50,11 @@ It fails the build if:
 - a speaking phrase contains kanji (phrases stay in kana until the N5 stage;
   put kanji spellings the recognizer might return in `alt` instead).
 
-It warns, without failing, when a kanji's example word is taught later than the
-kanji itself. Prefer examples the learner already knows.
+It also fails when a kanji's example word is taught later than the kanji itself:
+a kanji card only shows words the learner already knows or meets in that unit.
+`node scripts/authoring/reassign-examples.mjs` re-applies that rule to the built
+data (dropping later words from cards and, where a kanji would otherwise have no
+word at all, moving its nearest word up into the kanji's unit with furigana).
 
 ## JLPT levels: how the per-level files are made
 
@@ -71,7 +74,7 @@ Each level's files are generated from authored sources in
    taught, marks words that use kanji beyond the level with
    `furiganaException`, wraps not-yet-taught kanji in examples, exercises and
    readings as `{漢字|かな}` (anchored on vocabulary readings), picks example
-   words from this and earlier levels, and writes `data/<level>/*.json`.
+   words already taught by each kanji's unit (`examples.mjs`), and writes `data/<level>/*.json`.
 
 To correct an entry, edit the source, rebuild, and run the validator. Keep
 example sentences and readings original; do not paste them from textbooks.

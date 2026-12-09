@@ -5499,8 +5499,8 @@
   "kana": "かんぱい",
   "romaji": "kanpai",
   "level": "n2",
-  "unit": 49,
-  "order": 4920.19,
+  "unit": 39,
+  "order": 3920.19,
   "meanings": [
    "toast",
    "cheers"
@@ -5512,6 +5512,7 @@
    "kanji:乾",
    "kanji:杯"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },

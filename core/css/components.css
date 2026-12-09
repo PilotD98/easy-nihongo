@@ -141,7 +141,7 @@ dialog.sheet {
   background: var(--surface); color: var(--text); box-shadow: var(--shadow);
   margin: auto;
 }
-dialog.sheet::backdrop { background: rgba(10, 12, 24, .45); backdrop-filter: blur(2px); }
+dialog.sheet::backdrop { background: rgba(0, 0, 0, .55); backdrop-filter: blur(2px); }
 dialog.sheet .sheet-head { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-3) var(--s-3) var(--s-4); border-bottom: 1px solid var(--border); }
 dialog.sheet .sheet-head h2 { margin: 0; flex: 1; font-size: 1.05rem; }
 dialog.sheet .sheet-body { padding: var(--s-4); overflow: auto; }

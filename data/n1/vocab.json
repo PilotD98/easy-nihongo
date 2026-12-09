@@ -7111,8 +7111,8 @@
   "kana": "しゅんびん",
   "romaji": "shunbin",
   "level": "n1",
-  "unit": 26,
-  "order": 2620.14,
+  "unit": 24,
+  "order": 2420.14,
   "meanings": [
    "quick",
    "agile"
@@ -7124,6 +7124,7 @@
    "kanji:俊",
    "kanji:敏"
   ],
+  "furiganaException": true,
   "verified": true
  },
  {
@@ -10967,8 +10968,8 @@
   "kana": "ぎせい",
   "romaji": "gisei",
   "level": "n1",
-  "unit": 43,
-  "order": 4320.36,
+  "unit": 36,
+  "order": 3620.36,
   "meanings": [
    "sacrifice",
    "victim"
@@ -10980,6 +10981,7 @@
    "kanji:犠",
    "kanji:牲"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -12391,8 +12393,8 @@
   "kana": "まさつ",
   "romaji": "masatsu",
   "level": "n1",
-  "unit": 60,
-  "order": 6020.24,
+  "unit": 41,
+  "order": 4120.24,
   "meanings": [
    "friction"
   ],
@@ -12403,6 +12405,7 @@
    "kanji:摩",
    "kanji:擦"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -15490,8 +15493,8 @@
   "kana": "にんしん",
   "romaji": "ninshin",
   "level": "n1",
-  "unit": 72,
-  "order": 7220.11,
+  "unit": 54,
+  "order": 5420.11,
   "meanings": [
    "pregnancy"
   ],
@@ -15502,6 +15505,7 @@
    "kanji:妊",
    "kanji:娠"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -17693,8 +17697,8 @@
   "kana": "さぎ",
   "romaji": "sagi",
   "level": "n1",
-  "unit": 65,
-  "order": 6520.35,
+  "unit": 62,
+  "order": 6220.35,
   "meanings": [
    "fraud",
    "swindle"
@@ -17706,6 +17710,7 @@
    "kanji:詐",
    "kanji:欺"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -26205,8 +26210,8 @@
   "kana": "さた",
   "romaji": "sata",
   "level": "n1",
-  "unit": 117,
-  "order": 11720.39,
+  "unit": 96,
+  "order": 9620.39,
   "meanings": [
    "news",
    "notice",
@@ -26219,6 +26224,7 @@
    "kanji:沙",
    "kanji:汰"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -29532,8 +29538,8 @@
   "kana": "でこぼこ",
   "romaji": "dekoboko",
   "level": "n1",
-  "unit": 112,
-  "order": 11220.37,
+  "unit": 110,
+  "order": 11020.37,
   "meanings": [
    "uneven",
    "bumpy"
@@ -29545,6 +29551,7 @@
    "kanji:凸",
    "kanji:凹"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -30498,8 +30505,8 @@
   "kana": "るり",
   "romaji": "ruri",
   "level": "n1",
-  "unit": 119,
-  "order": 11920.03,
+  "unit": 114,
+  "order": 11420.03,
   "meanings": [
    "lapis lazuli"
   ],
@@ -30510,6 +30517,7 @@
    "kanji:瑠",
    "kanji:璃"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },

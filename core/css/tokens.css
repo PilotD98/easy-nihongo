@@ -51,36 +51,38 @@
   color-scheme: light;
 }
 
-/* Dark palette */
+/* Dark palette: neutral near-black, no colour cast. The page is the darkest layer and each
+   surface steps up from it; every text colour is checked for WCAG AA on every surface
+   by core/test/contrast.test.mjs. */
 :root[data-theme="dark"] { color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] { color-scheme: dark; }
 }
 :root[data-theme="dark"] {
-  --bg: #15161c;
-  --surface: #1e1f27;
-  --surface-2: #272935;
-  --border: #363846;
-  --text: #ecedf3;
-  --text-2: #b7bac8;
-  --text-3: #8d90a0;
-  --ok: #6fd39b;   --ok-soft: #173126;
-  --warn: #f2c15c; --warn-soft: #3a2d10;
-  --err: #ff8a80;  --err-soft: #40201d;
+  --bg: #0a0a0b;
+  --surface: #151517;
+  --surface-2: #212124;
+  --border: #36363b;
+  --text: #f2f2f3;
+  --text-2: #bcbcc2;
+  --text-3: #93939b;
+  --ok: #6fd39b;   --ok-soft: #14271d;
+  --warn: #f2c15c; --warn-soft: #2c2410;
+  --err: #ff8a80;  --err-soft: #321b1a;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
-    --bg: #15161c;
-    --surface: #1e1f27;
-    --surface-2: #272935;
-    --border: #363846;
-    --text: #ecedf3;
-    --text-2: #b7bac8;
-    --text-3: #8d90a0;
-    --ok: #6fd39b;   --ok-soft: #173126;
-    --warn: #f2c15c; --warn-soft: #3a2d10;
-    --err: #ff8a80;  --err-soft: #40201d;
+    --bg: #0a0a0b;
+    --surface: #151517;
+    --surface-2: #212124;
+    --border: #36363b;
+    --text: #f2f2f3;
+    --text-2: #bcbcc2;
+    --text-3: #93939b;
+    --ok: #6fd39b;   --ok-soft: #14271d;
+    --warn: #f2c15c; --warn-soft: #2c2410;
+    --err: #ff8a80;  --err-soft: #321b1a;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
   }
 }

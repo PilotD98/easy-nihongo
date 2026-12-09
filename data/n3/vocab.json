@@ -754,8 +754,8 @@
   "kana": "けんり",
   "romaji": "kenri",
   "level": "n3",
-  "unit": 12,
-  "order": 1220.35,
+  "unit": 7,
+  "order": 720.35,
   "meanings": [
    "right (legal)"
   ],
@@ -766,6 +766,7 @@
    "kanji:権",
    "kanji:利"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -2628,8 +2629,8 @@
   "kana": "はんだん",
   "romaji": "handan",
   "level": "n3",
-  "unit": 23,
-  "order": 2320.03,
+  "unit": 11,
+  "order": 1120.03,
   "meanings": [
    "judgement"
   ],
@@ -2640,6 +2641,7 @@
    "kanji:判",
    "kanji:断"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -3593,8 +3595,8 @@
   "kana": "かかく",
   "romaji": "kakaku",
   "level": "n3",
-  "unit": 19,
-  "order": 1920.09,
+  "unit": 16,
+  "order": 1620.09,
   "meanings": [
    "price"
   ],
@@ -3605,6 +3607,7 @@
    "kanji:価",
    "kanji:格"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -5420,8 +5423,8 @@
   "kana": "せつび",
   "romaji": "setsubi",
   "level": "n3",
-  "unit": 25,
-  "order": 2520.16,
+  "unit": 6,
+  "order": 620.16,
   "meanings": [
    "facilities",
    "equipment"
@@ -5433,6 +5436,7 @@
    "kanji:設",
    "kanji:備"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -8571,8 +8575,8 @@
   "kana": "ほぞん",
   "romaji": "hozon",
   "level": "n3",
-  "unit": 45,
-  "order": 4520.06,
+  "unit": 6,
+  "order": 620.06,
   "meanings": [
    "preservation",
    "saving"
@@ -8584,6 +8588,7 @@
    "kanji:保",
    "kanji:存"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },
@@ -18715,8 +18720,8 @@
   "kana": "りょうしゅうしょ",
   "romaji": "ryoushuusho",
   "level": "n3",
-  "unit": 23,
-  "order": 2320.28,
+  "unit": 6,
+  "order": 620.28,
   "meanings": [
    "receipt"
   ],
@@ -18728,6 +18733,7 @@
    "kanji:収",
    "kanji:書"
   ],
+  "furiganaException": true,
   "verified": true,
   "common": true
  },

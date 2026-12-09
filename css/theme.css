@@ -15,7 +15,7 @@
 :root[data-theme="dark"] {
   --accent: #8ea0ff;
   --accent-strong: #a9b7ff;
-  --accent-soft: #2a3160;
+  --accent-soft: #20222f;
   --on-accent: #0f1230;
   --focus: #a9b7ff;
 }
@@ -23,7 +23,7 @@
   :root[data-theme="system"] {
     --accent: #8ea0ff;
     --accent-strong: #a9b7ff;
-    --accent-soft: #2a3160;
+    --accent-soft: #20222f;
     --on-accent: #0f1230;
     --focus: #a9b7ff;
   }
