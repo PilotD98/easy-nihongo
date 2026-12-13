@@ -7,9 +7,14 @@ export function recordingSupported() {
   return typeof MediaRecorder !== 'undefined' && !!navigator.mediaDevices?.getUserMedia;
 }
 
+/* MP4 first and only formats this browser can play back: iPhone browsers record
+   WebM but cannot reliably play it (see core/speech/capture.js). */
 function pickMime() {
-  const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
-  return types.find((t) => MediaRecorder.isTypeSupported?.(t)) || '';
+  const types = ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/ogg'];
+  let probe = null;
+  try { probe = document.createElement('audio'); } catch { probe = null; }
+  const playable = (x) => !probe?.canPlayType || probe.canPlayType(x) !== '';
+  return types.find((x) => MediaRecorder.isTypeSupported?.(x) && playable(x)) || '';
 }
 
 /**
