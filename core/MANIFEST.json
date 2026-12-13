@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "hash": "23ebbf92976565f32a69177f87685455eccc3cbb09db51d744e6f1661aae5aa9",
+  "hash": "34eec7b5b8bfe6fc0ae41f9d9f2e54ba34e695e3b2b61875a9c62f21eb62bf52",
   "files": {
     "README.md": "d03f844a9fed0ae52a20d1eb78898b208d8f4d752b5230aa0a4e3ce4d62263cf",
     "VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
@@ -17,7 +17,7 @@
     "pack.js": "422fa419794d0998cda54051fbc4a11926cdee2fd7c049607815d390f4dfcf67",
     "router.js": "bbe26f50743e8034b4e306816bc13eaa1f4d08a00d5329baf2cb96df359a1b3e",
     "speech/capture-worklet.js": "d07653bc66ec75445e29740cc34739cb630fbc990f9681663a2e63a3c64d8207",
-    "speech/capture.js": "5e04ad826b38eaf7e962b993ae74691bbb9d140696dc1982c6ca4b960ef82dc4",
+    "speech/capture.js": "3be0c83f85acd7bee1e17e63428e518ce98748d00b6dbc18cd80028564786511",
     "speech/contour.js": "2dc65b117748a77ddf5b652f350d9c91387b22d5e8c1a6bc75a7387cecb99cfb",
     "speech/f0.js": "0ebdbf59b7e0560a4ab78ed60a1e3118db5175850a1ec203088145d8b479212f",
     "speech/synth.js": "95a14cbf60bb6936bc5aace5d76aae2504834e48f386c9160f8ef21e7a9b3a5c",
@@ -41,7 +41,7 @@
     "ui/dialog.js": "c59fe294a3feb265266745729f7278bebf5c37c14e3294bb607c688a310ca8f0",
     "ui/dom.js": "c830a51bb5fdb18508b099baa1907ecf2efc0a55bb35d69b63ebcafc3a17b5ef",
     "ui/recognizer.js": "5ac14ee555c8582de13182e55f99bfe5cf70e9d3c68b8dee0011f7a1ba88cc11",
-    "ui/recorder.js": "708d5649a86b810395f85a75478612f2634d6e3b8a4ea334fac2fcbd255b4d7b",
+    "ui/recorder.js": "15ce4ec35973bf94a1867664a9bdd8aa2b63494c6ea6aac15928440af5e31bb2",
     "ui/search.js": "c2505ce5c621f2d3b9fa993c99139d162bdcdefb9a631f94aeb14361f70406a5",
     "ui/shortcuts.js": "06d8ffba03c76823158e86293d20c82761e8c6c5bd7ec087484e1220fc657d85",
     "ui/toast.js": "f3cb872b79bd42250343589e549ac5076f976dfc1bd922a164266bb5f2b98e64",

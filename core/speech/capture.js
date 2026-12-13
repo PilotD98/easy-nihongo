@@ -19,9 +19,23 @@ export function captureSupport() {
   return { mic, analysis: mic && !!AC, recorder: mic && typeof MediaRecorder !== 'undefined' };
 }
 
+/* The recording must be playable here, not only recordable. Safari on iPhone
+   (and every iPhone browser, which all use Safari's engine) now records WebM
+   but cannot reliably play it back or decode it, so MP4 comes first, and a
+   format is only used when an <audio> element says it can play it. */
 function pickMime() {
-  const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg'];
-  return types.find((x) => MediaRecorder.isTypeSupported?.(x)) || '';
+  const types = ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/ogg'];
+  let probe = null;
+  try { probe = document.createElement('audio'); } catch { probe = null; }
+  const playable = (x) => !probe?.canPlayType || probe.canPlayType(x) !== '';
+  return types.find((x) => MediaRecorder.isTypeSupported?.(x) && playable(x)) || '';
+}
+
+/** Loudest absolute sample (0 when there is nothing). */
+function peakOf(samples) {
+  let p = 0;
+  for (let i = 0; i < samples.length; i++) { const a = Math.abs(samples[i]); if (a > p) p = a; }
+  return p;
 }
 
 /** 16-bit mono WAV from Float32 PCM. */
@@ -38,6 +52,23 @@ export function encodeWav(samples, sampleRate) {
     v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
   }
   return buf;
+}
+
+/** Decode a recording to mono PCM, with the capture context or a fresh one. */
+async function decodeBlob(blob, ctx) {
+  let own = null;
+  try {
+    const data = await blob.arrayBuffer();
+    let c = ctx && ctx.state !== 'closed' ? ctx : null;
+    if (!c && AC) { own = new AC(); c = own; }
+    if (!c) return null;
+    const audio = await new Promise((resolve, reject) => {
+      const p = c.decodeAudioData(data, resolve, reject);   // old WebKit only has the callback form
+      if (p && typeof p.then === 'function') p.then(resolve, reject);
+    });
+    return { samples: new Float32Array(audio.getChannelData(0)), sampleRate: audio.sampleRate };
+  } catch { return null; }
+  finally { try { await own?.close(); } catch { /* ignore */ } }
 }
 
 /**
@@ -120,13 +151,15 @@ export async function startCapture({ maxMs = 15000, onLevel = null } = {}) {
       samples = new Float32Array(total);
       let off = 0;
       for (const c of chunks) { samples.set(c, off); off += c.length; }
-    } else if (blob && ctx) {
-      // No PCM tap (very old WebKit): decode the finished recording instead.
-      try {
-        const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
-        samples = new Float32Array(audio.getChannelData(0));
-        sampleRate = audio.sampleRate;
-      } catch { samples = null; }
+    }
+    // No PCM tap (very old WebKit), or a tap that delivered only zeros: iOS can
+    // hand Web Audio a silent microphone while MediaRecorder still hears it
+    // (an AudioContext opened before the microphone starts gets silence on some
+    // iPhones). Real room noise is never exactly zero, so all-but-zero PCM means
+    // the tap failed; decode the finished recording instead.
+    if (blob && (!samples || peakOf(samples) < 1e-4)) {
+      const decoded = await decodeBlob(blob, ctx);
+      if (decoded) { samples = decoded.samples; sampleRate = decoded.sampleRate; }
     }
     try { await ctx?.close(); } catch { /* ignore */ }
     if (!blob && samples) blob = new Blob([encodeWav(samples, sampleRate)], { type: 'audio/wav' });

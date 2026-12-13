@@ -2,7 +2,7 @@
    Core's own shell files and the hash of the core tree, for the service
    worker (see core/sw-core.js). */
 self.CORE_VERSION = "1.0.0";
-self.CORE_HASH = "23ebbf92976565f32a69177f87685455eccc3cbb09db51d744e6f1661aae5aa9";
+self.CORE_HASH = "34eec7b5b8bfe6fc0ae41f9d9f2e54ba34e695e3b2b61875a9c62f21eb62bf52";
 self.CORE_SHELL = [
   "./core/boot.js",
   "./core/css/base.css",

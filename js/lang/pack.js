@@ -14,7 +14,7 @@ import en from './en.js';
 export const pack = definePack({
   id: 'ja',
   appName: 'Easy Nihongo',
-  appVersion: '1.6.2',
+  appVersion: '1.6.3',
 
   storage: {
     ns: 'kp',
